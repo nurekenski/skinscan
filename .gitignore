@@ -1,0 +1,14 @@
+# HAM10000 деректері репозиторийге салынбайды (CC BY-NC 4.0, 6 ГБ)
+data/
+*.zip
+HAM10000_images*/
+ham10000_images*/
+HAM10000_metadata.csv
+# оқыту нәтижелері (web/model ішіндегі түрлендірілген модель ғана сақталады)
+out/
+*.keras
+saved_model/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
