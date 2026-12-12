@@ -11,12 +11,18 @@ on:
       - ".github/workflows/train-model.yml"
   workflow_dispatch:
     inputs:
+      arch:
+        description: "Архитектура: efficientnetb0 немесе mobilenetv2"
+        default: "efficientnetb0"
       epochs_head:
         description: "1-кезең эпохалары (тек бас қабат)"
-        default: "8"
+        default: "6"
       epochs_fine:
-        description: "2-кезең эпохалары (баптау)"
-        default: "4"
+        description: "2-кезең эпохалары (баптау, early stopping бар)"
+        default: "20"
+      force:
+        description: "Жаңа модель нашар болса да ауыстыру (true/false)"
+        default: "false"
 
 permissions:
   contents: write
@@ -67,10 +73,26 @@ jobs:
         working-directory: training
         run: |
           python train_ham10000.py --data ../data --out ../out \
-            --epochs-head "${{ github.event.inputs.epochs_head || '8' }}" \
-            --epochs-fine "${{ github.event.inputs.epochs_fine || '4' }}"
+            --arch "${{ github.event.inputs.arch || 'efficientnetb0' }}" \
+            --epochs-head "${{ github.event.inputs.epochs_head || '6' }}" \
+            --epochs-fine "${{ github.event.inputs.epochs_fine || '20' }}"
+
+      - name: EDA and cluster analysis
+        working-directory: training
+        run: python analyze.py --data ../data --out ../out
+
+      - name: Compare with current model
+        id: cmp
+        run: |
+          set +e
+          python training/compare.py out/metrics.json web/model/metrics.json | tee compare.md
+          code=${PIPESTATUS[0]}
+          if [ "$code" = "0" ] || [ "${{ github.event.inputs.force }}" = "true" ]; then echo "accept=true" >> "$GITHUB_OUTPUT"; else echo "accept=false" >> "$GITHUB_OUTPUT"; fi
+          mkdir -p reports && cp -r out/report/* reports/ && cp out/metrics.json reports/metrics_latest.json && cp compare.md reports/compare.md
+          cat compare.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Convert to TensorFlow.js
+        if: steps.cmp.outputs.accept == 'true'
         working-directory: training
         run: python convert_to_tfjs.py ../out ../web/model
 
@@ -79,7 +101,7 @@ jobs:
           echo "## HAM10000 модель нәтижесі" >> "$GITHUB_STEP_SUMMARY"
           python - >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import json
-          m = json.load(open("web/model/metrics.json"))
+          m = json.load(open("out/metrics.json"))
           ci = m["ci95_bootstrap_by_lesion"]
           pc = lambda v: f"{v*100:.1f}%"
           print(f"- Тест суреттері: {m['test_images']} ({m['test_lesions']} түзіліс)")
@@ -95,13 +117,14 @@ jobs:
           name: ham10000-model
           path: |
             web/model
+            reports
             out/confusion.csv
 
       - name: Commit model to repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/model
+          git add web/model reports
           git diff --cached --quiet && { echo "Өзгеріс жоқ"; exit 0; }
-          git commit -m "Train HAM10000 model (run ${{ github.run_number }})"
+          git commit -m "HAM10000 training run ${{ github.run_number }} (model accepted: ${{ steps.cmp.outputs.accept }})"
           git push
