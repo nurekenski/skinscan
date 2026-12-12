@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkinScan</title>
+<meta name="claude:search" content="SkinScan is a skin-symptom guide in Kazakh, Russian and English. A person ticks what their skin change looks like, where it is and how long it has lasted, and the page shows how soon to see a doctor and why, without giving a diagnosis. It also has an ABCDE mole self-check, a library of ten skin conditions a private photo journal kept in the browser, and an optional in-browser AI model for seven kinds of pigmented lesion. Deep indigo and coral clinical design with a lens logo, checkbox intake form and an urgency dial with a moving needle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, trustworthy; a public health service that explains itself.
+   IDEA: a clinic intake form on the left, an instrument dial on the right that reads the answers.
+   PICTURE: the urgency dial with a moving needle; every reason listed under it.
+   COLOUR and TYPE: deep indigo header band, white form, indigo controls and coral accents drawn from skin tones; level colours only where they mean something; Golos Text throughout (all Kazakh letters checked).
+   LAYOUT: form left, sticky result right; on phones the result comes first and a level bar stays at the bottom. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4fa,#0e0f20);--sur:light-dark(#ffffff,#171933);--sur2:light-dark(#eeeef8,#1f223f);--bd:light-dark(#e1e1ef,#2b2e52);--bd2:light-dark(#c8c9df,#3d4172);--ink:light-dark(#181a3a,#ecebfa);--mu:light-dark(#575a7c,#a5a7ca);--acc:light-dark(#3a3eb4,#a3a6ff);--onacc:light-dark(#ffffff,#0e0f20);--accbg:light-dark(#ebebfc,#252859);--coral:light-dark(#e8553a,#ff8f73);--peach:light-dark(#fde9e1,#2e2426);--hero:light-dark(#22256a,#13153a);--hero2:light-dark(#2c3082,#1b1e4a);
+--l5:light-dark(#c4302b,#f2726b);--l4:light-dark(#cc5a17,#f39a5c);--l3:light-dark(#a57500,#e3bd55);--l2:light-dark(#2a6a9e,#80b6e0);--l1:light-dark(#2b7f53,#79cb9b);--sans:'Golos Text','Segoe UI',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.015em;line-height:1.25;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.view{display:none}.view.on{display:block}
+
+header{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff}
+.hrow{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.mark{width:40px;height:40px;flex:none}
+.lname{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1;color:#fff}.lname em{font-style:normal;color:#ff8f73}
+.lsub{font-size:12.5px;color:rgba(255,255,255,.68);margin-top:3px;line-height:1.2}
+nav{display:flex;margin-right:auto;align-self:stretch;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;padding:0 12px;color:rgba(255,255,255,.72);text-decoration:none;font-size:15px;font-weight:500;border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover{color:#fff}nav a.on{color:#fff;border-bottom:3px solid #ff8f73}
+.langs{display:flex;background:rgba(255,255,255,.1);border-radius:8px;padding:3px;flex:none}
+.langs button{border:0;background:none;padding:0 11px;height:32px;border-radius:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}
+.langs button[aria-pressed=true]{background:#fff;color:#22256a;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.proto{background:var(--hero2);color:rgba(255,255,255,.9);font-size:14.5px}
+.proto .wrap{display:flex;gap:10px;align-items:flex-start;padding-block:10px}.proto b{font-weight:600}
+.legacy{display:none;background:color-mix(in srgb,var(--l5) 8%,var(--sur));border-bottom:1px solid var(--bd);font-size:14.5px}
+.legacy.on{display:block}.legacy .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:10px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--bd2);background:var(--sur);color:var(--ink);border-radius:8px;padding:0 16px;min-height:44px;font-size:15px;font-weight:500;transition:background .15s}
+.btn:hover{background:var(--sur2)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc);font-weight:600;width:100%;min-height:48px}.btn.pri:hover{filter:brightness(1.08)}
+.btn.dan{color:var(--l5);border-color:color-mix(in srgb,var(--l5) 45%,var(--bd2))}
+
+.band{padding:32px 0 56px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 9%,var(--bg)) 0,var(--bg) 260px)}
+.ttl{font-size:clamp(26px,3.2vw,34px);margin-bottom:8px}
+.lead{color:var(--mu);margin:0 0 24px;max-width:66ch}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:24px;align-items:start}
+
+#qs{background:var(--sur);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.q{padding:22px 24px;border-bottom:1px solid var(--bd)}
+.q h3{font-size:17px}.q:not(.red)>h3::before{content:'';display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--coral);margin-right:10px;vertical-align:2px}
+.hint{font-size:14px;color:var(--mu);margin:4px 0 0}
+.q.red{background:color-mix(in srgb,var(--l5) 4%,var(--sur))}.q.red h3{color:var(--l5);display:flex;gap:8px;align-items:center}
+#reset{margin:16px 24px 20px}
+.opts{margin-top:14px}
+.opts.list{display:grid;gap:8px}
+.opts.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.chip{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sur);border:1px solid var(--bd2);border-radius:8px;padding:10px 14px;min-height:48px;font-size:15.5px;line-height:1.35;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--acc)}
+.chip .box{flex:none;width:18px;height:18px;border:1.5px solid var(--bd2);border-radius:4px;display:grid;place-items:center;background:var(--sur)}
+.chip .ico{flex:none;width:24px;height:24px;color:var(--mu)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.chip[aria-pressed=true] .box{background:var(--acc);border-color:var(--acc)}
+.chip[aria-pressed=true] .box::after{content:'';width:9px;height:5px;border:2px solid var(--onacc);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.chip[aria-pressed=true] .ico{color:var(--acc)}
+.q.red .chip[aria-pressed=true]{border-color:var(--l5);background:color-mix(in srgb,var(--l5) 8%,var(--sur))}
+.q.red .chip[aria-pressed=true] .box{background:var(--l5);border-color:var(--l5)}
+.opts.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:var(--bd2);border:1px solid var(--bd2);border-radius:8px;overflow:hidden}
+.seg .chip{border:0;border-radius:0;justify-content:center;text-align:center;min-height:46px;font-weight:500}
+.seg .chip[aria-pressed=true]{background:var(--acc);color:var(--onacc)}
+.sub{margin-top:14px;padding:16px;border-radius:10px;background:var(--sur2);display:none}.sub.on{display:block}
+.sub h4{font-size:15px;margin-bottom:-2px}
+.frow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+.frow label{display:grid;gap:6px;font-size:14px;font-weight:500;color:var(--mu)}
+.frow input,textarea{border:1px solid var(--bd2);border-radius:8px;background:var(--sur);padding:0 12px;min-height:46px;font-size:16px;color:var(--ink);width:100%}
+textarea{padding:10px 12px;min-height:88px;resize:vertical;margin-top:12px;display:block}
+.frow input:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+[aria-invalid=true]{border-color:var(--l5)!important}.err{color:var(--l5);font-size:13px;font-weight:400}
+.phrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}
+.phbox{position:relative;width:148px;height:148px;flex:none;border:1.5px dashed var(--bd2);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--mu);font-size:13px;padding:12px;overflow:hidden;background:var(--sur2)}
+.phbox img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phbox.drag{border-color:var(--acc);background:var(--accbg)}
+.phbtns{display:grid;gap:8px;align-content:start;flex:1;min-width:220px}
+.pick{position:relative;justify-content:flex-start}.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.pick:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.tip{font-size:14px;color:var(--mu);margin:14px 0 0;padding-left:12px;border-left:3px solid var(--coral)}
+
+#res{position:sticky;top:88px}
+.card{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:20px 22px}
+.rlbl{font-size:13px;font-weight:600;color:var(--mu)}
+#gauge svg{display:block;width:100%;height:auto;max-width:320px;margin:4px auto 0}
+.gs{fill:none;stroke-width:18;opacity:.18;transition:opacity .4s}.gs.on{opacity:1}
+.gn{font:700 10px var(--sans);fill:var(--mu);pointer-events:none}.gn.on{fill:#fff}
+.gq{text-align:center;font-size:14px;color:var(--mu);margin:2px 0 10px}
+.glg{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:4px}
+.glg li{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:6px;font-size:14px;color:var(--mu)}
+.glg li b{flex:none;width:20px;height:20px;border-radius:4px;color:#fff;font-size:12px;display:grid;place-items:center;opacity:.35}
+.glg li.on{background:var(--sur2);color:var(--ink);font-weight:600}.glg li.on b{opacity:1}
+.sos{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:8px;background:var(--l5);color:#fff;font-weight:700;font-size:17px;text-decoration:none;margin:-4px 0 6px}
+#needle{transform-origin:120px 118px;transform-box:view-box;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.verdict{font-size:21px;font-weight:600;line-height:1.3;text-align:center;margin:8px 0 16px;text-wrap:balance}
+.rsec{border-top:1px solid var(--bd);padding-top:14px;margin-top:14px}
+.rsec h4{font-size:14px;color:var(--mu);margin-bottom:8px}
+.rsec ul{margin:0;padding-left:18px;font-size:15.5px}.rsec li{margin-bottom:5px}
+.why{list-style:none;padding:0!important}.why li{display:flex;gap:10px;align-items:baseline}
+.tag{flex:none;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;color:#fff;line-height:20px}
+.topic{display:block;width:100%;text-align:left;background:var(--sur);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.topic:hover{border-color:var(--acc)}.topic b{display:block;font-weight:600;font-size:15px}.topic small{font-size:13px;color:var(--mu)}
+.disc{font-size:13px;color:var(--mu);margin:14px 0 0;line-height:1.5}
+.empty{color:var(--mu);text-align:center;padding:12px 0 4px;font-size:15px}
+.save{margin-top:16px}
+.alog{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14.5px;line-height:1.45}
+.alog li{display:flex;gap:10px;align-items:flex-start}
+.lic{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
+.alog .ok .lic{background:var(--l1)}.alog .warn .lic{background:var(--l3)}.alog .info .lic{background:var(--l2)}.alog .err .lic{background:var(--l5)}
+.alog .run .lic{border:2px solid var(--bd2);border-top-color:var(--acc);animation:spin .8s linear infinite}
+.alog .run{color:var(--mu)}.alog .fin{margin-top:4px;padding-top:10px;border-top:1px dashed var(--bd);font-weight:600}.alog .fin .lic{border-radius:4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld{margin:6px 0 2px}.ldh{display:flex;align-items:center;gap:10px;font-size:15.5px}.ldh b{flex:1;font-weight:600}.ldp{font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}
+.lsp{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--bd2);border-top-color:var(--acc);animation:spin .8s linear infinite}
+.ldbar{height:6px;border-radius:3px;background:var(--sur2);overflow:hidden;margin-top:10px}.ldbar i{display:block;height:100%;border-radius:3px;background:var(--acc);transition:width .35s ease}
+#gauge.scan #needle{opacity:1!important;transition:none;animation:sweep 1.1s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-172deg)}to{transform:rotate(-8deg)}}
+.aileg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--mu);margin-bottom:10px}.aileg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.aib{margin-bottom:8px}.ail{display:flex;justify-content:space-between;gap:10px;font-size:14px}.ail b{font-weight:600;font-variant-numeric:tabular-nums}
+.aibar{height:6px;border-radius:3px;background:var(--sur2);overflow:hidden;margin-top:4px}.aibar i{display:block;height:100%;border-radius:3px}
+.aiunc{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:color-mix(in srgb,var(--l3) 12%,var(--sur));font-size:14px}
+.mbar{display:none}body:not([data-v=check]) .mbar{display:none!important}
+
+.abgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.ab{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.ab:hover{border-color:var(--acc)}.ab[aria-pressed=true]{border-color:var(--l3);box-shadow:inset 0 0 0 1px var(--l3)}
+.ab .L{font-size:30px;font-weight:700;color:var(--coral);line-height:1}
+.ab svg{width:100%;height:auto;display:block}
+.ab .cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mu)}
+.ab .t{font-size:15px;line-height:1.35}.ab .st{font-size:13px;font-weight:600;color:var(--mu)}.ab[aria-pressed=true] .st{color:var(--l3)}
+.abres{display:flex;gap:12px;align-items:center}.abres .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.plain{margin:10px 0 0;padding-left:20px}.plain li{margin-bottom:4px}
+
+.lgrid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.llist{display:grid;gap:2px;background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:6px}
+.llist button{text-align:left;background:none;border:0;border-radius:8px;padding:9px 12px;font-size:15px;font-weight:500}
+.llist button small{display:block;font-size:12.5px;color:var(--mu);font-weight:400}
+.llist button:hover{background:var(--sur2)}.llist button[aria-current=true]{background:var(--accbg);color:var(--acc)}
+#lCard{padding:26px 28px}#lCard h2{font-size:clamp(24px,2.6vw,30px)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.pill{font-size:13px;font-weight:500;border-radius:6px;padding:2px 10px;background:var(--sur2);color:var(--mu)}.pill.c{background:color-mix(in srgb,var(--l5) 10%,var(--sur));color:var(--l5)}
+.lsec{margin-top:20px}.lsec h3{font-size:14px;color:var(--mu);margin-bottom:6px}.lsec p{margin:0;max-width:68ch}.lsec ul{margin:0;padding-left:20px}
+.see{background:var(--peach);border-radius:10px;padding:14px 16px}
+
+.jbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+#jCsv{width:100%;font-family:ui-monospace,monospace;font-size:13px;margin:0 0 16px}
+.jent{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:16px;align-items:start;background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:10px}
+.jent .im{width:88px;height:88px;border-radius:8px;background:var(--sur2);overflow:hidden;display:grid;place-items:center;font-size:12px;color:var(--mu);text-align:center}
+.jent .im img{width:100%;height:100%;object-fit:cover}
+.jent time{font-size:13px;color:var(--mu)}.jent .v{font-weight:600;margin:2px 0 4px}.jent .s{font-size:14px;color:var(--mu)}.jent .n{font-size:14px;margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.about{max-width:760px;background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:28px 32px}
+.about h1{font-size:clamp(26px,3.2vw,32px);margin-bottom:12px}.about h2{font-size:19px;margin:26px 0 8px}.about li{margin-bottom:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--sur);padding:11px 18px;border-radius:8px;font-size:14px;font-weight:500;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none}.toast.on{opacity:1}
+footer{border-top:1px solid var(--bd);background:var(--sur);color:var(--mu);font-size:13.5px;padding:20px 0 32px}
+
+.cam{position:fixed;inset:0;z-index:60;background:#0b0f11;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto}.cam[hidden]{display:none}
+.camhd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-weight:600}
+.camx{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:8px;padding:0 14px;min-height:40px;font-weight:500}
+.camv{position:relative;display:grid;place-items:center;overflow:hidden}
+.camv video{width:100%;height:100%;object-fit:contain;background:#000}.camv video.mirror{transform:scaleX(-1)}
+.camframe{position:absolute;width:min(56vw,56vh,320px);aspect-ratio:1;border:2px solid rgba(255,255,255,.85);border-radius:50%;box-shadow:0 0 0 9999px rgba(0,0,0,.28);pointer-events:none}
+.camtip{position:absolute;bottom:12px;left:16px;right:16px;margin:0;text-align:center;font-size:14px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.cambar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 24px calc(18px + env(safe-area-inset-bottom))}
+.shut{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px #0b0f11}.shut:active{transform:scale(.94)}
+.camsw{justify-self:end;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:860px){
+ header{position:static}.hrow{flex-wrap:wrap;height:auto;padding-top:10px;gap:10px 16px}.logo{margin-right:auto}
+ nav{order:3;width:100%;height:46px;margin:0 -12px}
+ .cgrid{grid-template-columns:1fr}#res{position:static;order:-1}#qs{order:1}
+ .mbar:not([hidden]){display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;border:0;border-radius:10px;padding:12px 16px;min-height:52px;align-items:center;justify-content:space-between;gap:10px;color:#fff;font-weight:600;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25);text-align:left}
+ #v-check{padding-bottom:90px}
+ .lgrid{grid-template-columns:1fr}.llist{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+}
+@media(max-width:560px){.q{padding:18px 16px}#reset{margin:14px 16px 18px}.card,#lCard,.about{padding:18px 16px}.lsub{display:none}
+ .jent{grid-template-columns:64px minmax(0,1fr)}.jent .im{width:64px;height:64px}.jent>button{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="skG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cdb6"/><stop offset=".55" stop-color="#e9b99d"/><stop offset="1" stop-color="#dfab8e"/></linearGradient>
+<radialGradient id="skL" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="pores" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .25  0 0 0 0 .16  0 0 0 -2.2 1.25"/></filter>
+<filter id="lines" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".05 .09" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .32  0 0 0 0 .22  0 0 0 -3 1.55"/></filter>
+<radialGradient id="mN" cx=".45" cy=".42" r=".6"><stop offset="0" stop-color="#4f2c1e"/><stop offset=".55" stop-color="#673a27"/><stop offset=".85" stop-color="#8a5640" stop-opacity=".95"/><stop offset="1" stop-color="#b07a5c" stop-opacity="0"/></radialGradient>
+<radialGradient id="mD" cx=".45" cy=".4" r=".6"><stop offset="0" stop-color="#2a1610"/><stop offset=".6" stop-color="#4a271a"/><stop offset=".88" stop-color="#6d3f2b" stop-opacity=".9"/><stop offset="1" stop-color="#9a6448" stop-opacity="0"/></radialGradient>
+<radialGradient id="mP" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#7d4a33"/><stop offset=".8" stop-color="#94604a" stop-opacity=".85"/><stop offset="1" stop-color="#b07a5c" stop-opacity="0"/></radialGradient>
+<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="2" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="3.5"/><feGaussianBlur stdDeviation=".7"/></filter>
+<filter id="org" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="11" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="9"/><feGaussianBlur stdDeviation=".8"/></filter>
+<filter id="rough" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="3" seed="5" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="13"/><feGaussianBlur stdDeviation="1.3"/></filter>
+<filter id="blob" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter><filter id="blob2" x="-40%" y="-40%" width="180%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="5" result="d"/><feGaussianBlur in="d" stdDeviation="1.5"/></filter>
+<filter id="net" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".32" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .14  0 0 0 0 .07  0 0 0 0 .04  -2.4 0 0 0 1.1" result="n"/><feComposite in="n" in2="SourceAlpha" operator="in"/></filter>
+<clipPath id="pL"><rect x="0" y="0" width="97" height="96" rx="8"/></clipPath><clipPath id="pR"><rect x="103" y="0" width="97" height="96" rx="8"/></clipPath>
+</defs></svg>
+<header>
+  <div class="wrap hrow">
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="lensC"><circle cx="27" cy="27" r="16"/></clipPath><radialGradient id="moleG" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#a0634a"/><stop offset="1" stop-color="#5a3022"/></radialGradient><linearGradient id="beamG" x1="0" x2="1"><stop offset="0" stop-color="#a3a6ff" stop-opacity="0"/><stop offset=".5" stop-color="#d9dbff"/><stop offset="1" stop-color="#a3a6ff" stop-opacity="0"/></linearGradient></defs>
+        <rect width="64" height="64" rx="18" fill="#3a3eb4"/><path d="M0 46C14 40 26 52 40 46S58 40 64 44V64H0Z" fill="#2f3399"/>
+        <g clip-path="url(#lensC)"><rect x="9" y="9" width="36" height="36" fill="#fde3d3"/><path d="M9 20c6-3 12 3 18 0s12-3 18 0M9 34c6-3 12 3 18 0s12-3 18 0" stroke="#f3bfa6" stroke-width="2" fill="none"/><circle cx="24" cy="25" r="5" fill="url(#moleG)"/><rect x="9" y="28" width="36" height="3" fill="url(#beamG)"/></g>
+        <circle cx="27" cy="27" r="16" fill="none" stroke="#fff" stroke-width="4"/><path d="M39 39l11 11" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M39 39l11 11" stroke="#ff8f73" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M51 9l1.7 3.6 3.6 1.7-3.6 1.7L51 19.6l-1.7-3.6-3.6-1.7 3.6-1.7z" fill="#f6c25b"/></svg>
+      <div><div class="lname">Skin<em>Scan</em></div><div class="lsub" data-i="brand_sub"></div></div>
+    </div>
+<nav aria-label="Sections">
+    <a href="#check" data-v="check" data-i="nav_check"></a>
+    <a href="#abcde" data-v="abcde" data-i="nav_abcde"></a>
+    <a href="#library" data-v="library" data-i="nav_lib"></a>
+    <a href="#journal" data-v="journal" data-i="nav_jour"></a>
+    <a href="#about" data-v="about" data-i="nav_about"></a>
+  </nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="kk">ҚАЗ</button><button data-lang="ru">РУС</button><button data-lang="en">ENG</button>
+    </div>
+  </div>
+
+</header>
+<div class="proto"><div class="wrap"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="12" cy="12" r="10" fill="none" stroke="#ff8f73" stroke-width="2"/><path d="M12 7.5v5M12 16.2v.3" stroke="#ff8f73" stroke-width="2.4" stroke-linecap="round"/></svg><span><b data-i="proto_b"></b> <span data-i="proto"></span></span></div></div>
+<div class="legacy" id="legacy"><div class="wrap"><span id="legacyTxt"></span><button class="btn dan" id="legacyDel" data-i="legacy_del"></button></div></div>
+
+<main>
+<section class="view band" id="v-check">
+ <div class="wrap">
+  <h1 class="ttl" data-i="check_title"></h1>
+  <p class="lead" data-i="check_lead"></p>
+  <div class="cgrid">
+   <div id="qs">
+    <div class="q"><h3 data-i="q_contact"></h3><p class="hint" data-i="q_contact_hint"></p>
+      <div class="frow"><label><span data-i="f_name"></span><input id="fName" type="text" autocomplete="name" maxlength="80"></label>
+      <label><span data-i="f_phone"></span><input id="fPhone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="+7 7__ ___ __ __"><small class="err" id="phErr" hidden data-i="ph_err"></small></label></div></div>
+    <div class="q red"><h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><span data-i="q_rf"></span></h3><p class="hint" data-i="q_rf_hint"></p><div class="chips list" data-set="rf"></div></div>
+    <div class="q"><h3 data-i="q_photo"></h3><p class="hint" data-i="photo_hint"></p>
+      <div class="phrow"><div class="phbox" id="phBox"><span data-i="photo_btn"></span></div>
+      <div class="phbtns"><button type="button" class="btn pick" id="camBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span data-i="photo_cam"></span></button><input type="file" class="phIn" id="camIn" accept="image/*" capture="environment" hidden>
+      <label class="btn pick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><span data-i="photo_gal"></span><input type="file" class="phIn" accept="image/*"></label>
+      <button class="btn" id="phDel" hidden data-i="photo_remove"></button></div></div>
+      <p class="tip" data-i="photo_tip"></p></div>
+    <div class="q"><h3 data-i="q_look"></h3><p class="hint" data-i="q_multi"></p><div class="chips" data-set="look"></div>
+      <div class="sub" id="moleSub"><h4 data-i="q_mole"></h4><div class="chips list" data-set="ab"></div></div></div>
+    <div class="q"><h3 data-i="q_where"></h3><div class="chips" data-set="loc"></div></div>
+    <div class="q"><h3 data-i="q_dur"></h3><div class="chips" data-set="dur" data-one="1"></div></div>
+    <div class="q"><h3 data-i="q_more"></h3><div class="chips" data-set="more"></div></div>
+    <div class="q"><h3 data-i="q_age"></h3><p class="hint" data-i="q_age_hint"></p><div class="chips" data-set="age" data-one="1"></div></div>
+    <div class="q"><h3 data-i="q_note"></h3><textarea id="note" maxlength="500"></textarea></div>
+    <button class="btn" id="reset" data-i="reset"></button>
+   </div>
+   <aside id="res"></aside>
+  </div>
+ </div>
+</section>
+
+<section class="view band" id="v-abcde">
+ <div class="wrap">
+  <h1 class="ttl" data-i="abcde_title"></h1>
+  <p class="lead" data-i="abcde_lead"></p>
+  <div class="abgrid" id="abGrid"></div>
+  <div class="card abres" id="abRes"></div>
+  <div class="card" style="margin-top:16px"><h3 data-i="ab_how_t" style="font-size:17px"></h3><ul class="plain" id="abHow"></ul></div>
+ </div>
+</section>
+<section class="view band" id="v-library">
+ <div class="wrap">
+  <h1 class="ttl" data-i="lib_title"></h1>
+  <p class="lead" data-i="lib_lead"></p>
+  <div class="lgrid"><div class="llist" id="lList"></div><article class="card" id="lCard"></article></div>
+ </div>
+</section>
+<section class="view band" id="v-journal">
+ <div class="wrap">
+  <h1 class="ttl" data-i="jour_title"></h1>
+  <p class="lead" data-i="jour_lead"></p>
+  <div class="jbar"><button class="btn" id="jCopy" data-i="jour_copy"></button><span id="jClearBox"></span></div>
+  <textarea id="jCsv" hidden readonly></textarea>
+  <div id="jList"></div>
+ </div>
+</section>
+<section class="view band" id="v-about">
+ <div class="wrap"><div class="about" id="about"></div></div>
+</section>
+</main>
+<footer><div class="wrap" data-i="foot"></div></footer>
+<button class="mbar" id="mbar" hidden></button>
+<div class="cam" id="cam" hidden role="dialog" aria-modal="true" aria-labelledby="camT">
+  <div class="camhd"><span id="camT" data-i="photo_cam"></span><button class="camx" id="camX" data-i="cam_cancel"></button></div>
+  <div class="camv"><video id="camV" playsinline autoplay muted></video><div class="camframe" aria-hidden="true"></div><p class="camtip" data-i="cam_tip"></p></div>
+  <div class="cambar"><span></span><button class="shut" id="camShot"><span class="sr" data-i="cam_shot"></span></button><button class="camsw" id="camSw" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><path d="M9 13a3 3 0 0 1 5.2-2M15 13a3 3 0 0 1-5.2 2"/><path d="M14 9v2h2M10 17v-2H8"/></svg><span class="sr" data-i="cam_switch"></span></button></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const T={
+kk:{lg_t:"Талдау барысы",lg_busy:"Сурет талдануда…",lg_rules:"Белгіленген белгілер шұғылдық ережелерімен салыстырылуда…",lg_rules_ok:"Ережелер бойынша {k} себеп табылды.",lg_rules_none:"Белгілер әлі белгіленбеген: деңгей сұрақтарға жауап бергенде шығады.",lg_load:"Сурет қабылданды: {w}×{h} пиксель, {kb} КБ.",lg_q:"Сурет сапасы тексерілуде: жарықтылық, анықтық, өлшем…",lg_qok:"Сапасы жеткілікті: жарықтылығы қалыпты, сурет анық.",lg_small:"Сурет тым кішкентай (300 пиксельден аз).",lg_dark:"Сурет тым қараңғы: күндізгі жарықта қайта түсірген дұрыс.",lg_bright:"Сурет тым жарық не жарқылмен түсірілген.",lg_blur:"Сурет бұлыңғыр болуы мүмкін: фокусты өзгеріске келтіріңіз.",lg_wait:"ЖИ моделі жүктелуде…",lg_ready:"ЖИ моделі жүктелді.",lg_nomodel:"ЖИ моделі қосылмаған, сондықтан сурет тек сапасы бойынша тексерілді. Деңгей сіз белгілеген белгілер бойынша анықталады.",lg_prep:"Сурет {n}×{n} пиксельге келтірілді (модельдің кіріс өлшемі).",lg_tta:"Модель суретті 4 бағыттан талдауда…",lg_tta_ok:"Модель суретті 4 бағыттан (бастапқы, көлденең, тік, екеуі де) талдап, нәтижелердің орташасын алды.",lg_one:"Модель суретті талдады.",lg_cal:"Ықтималдықтар калибрленді (T = {t}): «80%» деген нәтиже шынымен шамамен 80%-ға сәйкес келуі үшін.",lg_top:"Ең ықтимал түр: {n} ({p}%). Екінші: {n2} ({p2}%).",lg_unc:"Ең жоғары ықтималдық {p}%-дан төмен: модель сенімсіз, оның нәтижесіне сүйенбеңіз.",lg_mal:"Қатерлі және обыр алды түрлердің (меланома, карцинома, кератоз) жиынтық ықтималдығы: {m}%. Шегі: {t}%.",lg_up:"Шектен жоғары, сондықтан ұсыныс кемінде 3-деңгейге («2 апта ішінде дерматологқа») көтерілді.",lg_keep:"Шектен төмен, сондықтан модель деңгейді көтермеді. Модель ешқашан деңгейді төмендетпейді.",lg_final:"Қазіргі қорытынды деңгей: {n} — {t}. Белгілерді өзгертсеңіз, ол жаңарады.",lg_err:"Модель суретті талдай алмады. Басқа сурет таңдап көріңіз.",g_q:"Дәрігерге қаншалықты тез бару керек?",sos:"103-ке қоңырау шалу",r_infant:"Бір жасқа толмаған нәрестедегі бөртпе не көпіршік: бүгін дәрігерге көрсетіңіз",cam_cancel:"Жабу",cam_shot:"Суретке түсіру",cam_switch:"Камераны ауыстыру",cam_tip:"Өзгерісті шеңбердің ортасына келтіріп, 10–15 см қашықтықта ұстаңыз.",cam_err:"Камера ашылмады. Браузерде камераға рұқсат беріңіз немесе суретті галереядан таңдаңыз.",q_contact:"Байланыс деректері",q_contact_hint:"Тек аты-жөні мен телефон. Олар тек осы браузердегі журналда сақталады, ешқайда жіберілмейді.",f_name:"Аты-жөні",f_phone:"Телефон",ph_err:"Телефон нөмірі дұрыс емес (10–12 сан)",mbar:"Нәтижені көру",ai_m:"Қатерлі не обыр алды",ai_b:"Қатерсіз",ai_t:"ЖИ моделі (тәжірибелік)",ai_load:"Модель жүктелуде…",ai_run:"Сурет талдануда…",ai_hint:"Модель HAM10000 бойынша тек 7 түрлі пигментті түзілісті ажыратады. Пайыздар HAM10000 тест жиынында калибрленген; модель дерматоскоп суреттеріне үйретілгендіктен, телефон суретінде нақтылығы төмен.",ai_unc:"Модель сенімсіз: ең жоғары мән {p}%-дан төмен. Сурет анық емес болуы мүмкін немесе бұл өзгеріс 7 түрдің ешқайсысына жатпайды.",ai_test:"HAM10000 тестіндегі нәтиже: «қатерлі» белгісінің сезімталдығы {s}% (95% аралық {a}–{b}%), ерекшелігі {sp}%.",ai_note:"Модель «қатерсіз» десе де, ұсыныс деңгейі төмендемейді.",r_ai:"ЖИ моделі қатерлі не обыр алды түрге ұқсастық тапты",ai_off:"Модель әлі қосылмаған: model/ папкасына оқытылған модельді салыңыз (README қараңыз).",brand_sub:"Тері белгілері бойынша бағыттаушы",nav_check:"Тексеру",nav_abcde:"Мең: ABCDE",nav_lib:"Кітапхана",nav_jour:"Журнал",nav_about:"Жоба туралы",
+proto_b:"Ескерту.",proto:"SkinScan диагноз қоймайды. Ол белгілерге қарай дәрігерге қаншалықты тез бару керегін көрсетеді; ЖИ моделі тек 7 түрлі мең мен ісікті ажыратады.",
+legacy:"Ескі нұсқа осы браузерде {n} адамның жеке деректерін (аты-жөні, ЖСН, телефон) сақтап қойған. Оларды жойған жөн.",legacy_del:"Ескі деректерді жою",
+check_title:"Терідегі өзгеріс: дәрігерге қашан бару керек?",check_lead:"Байқағаныңызды белгілеңіз. Ұсыныс бірден шығады, әр ұсыныстың себебі де көрсетіледі.",
+q_rf:"Алдымен: қауіпті белгілер бар ма?",q_rf_hint:"Біреуі болса да, басқа сұрақтарды күтпей көмекке жүгініңіз.",q_look:"Бұл неге ұқсайды?",q_multi:"Бірнешеуін таңдауға болады.",q_mole:"Меңде мыналардың бірі бар ма?",
+q_where:"Қай жерде?",q_dur:"Қашаннан бері?",q_more:"Тағы не байқадыңыз?",q_age:"Жас тобы",q_age_hint:"Міндетті емес. Нәресте мен 40 жастан асқан адамдарда кейбір белгілер шұғылырақ болады.",
+q_photo:"Терідегі өзгерістің суреті",photo_hint:"Камерамен қазір түсіріңіз немесе телефон не компьютер галереясынан таңдаңыз. Модель қосылған болса, сурет тек осы браузерде талданады, ешқайда жіберілмейді.",photo_btn:"Суретті осында сүйреңіз",photo_cam:"Камерамен түсіру",photo_gal:"Галереядан таңдау",photo_tip:"Жақсы сурет үшін: күндізгі жарық, 10–15 см қашықтық, фокус тек өзгеріске, жарқылсыз.",photo_remove:"Фотоны алып тастау",
+q_note:"Өз жазбаңыз",reset:"Жауаптарды тазалау",
+res_lbl:"Шұғылдық деңгейі",res_empty:"Сұрақтарға жауап беріңіз: ұсыныс осында бірден шығады.",res_why:"Неге осындай ұсыныс",res_do:"Не істеу керек",res_topics:"Оқып шығуға болатын тақырыптар",res_topics_hint:"Бұл диагноз да, ықтималдық та емес: тек ұқсас белгілері бар тақырыптар.",match:"Ұқсас белгі:",
+res_save:"Журналға сақтау",res_saved:"Журналға сақталды",res_full:"Браузер жады толы: фотосыз сақтап көріңіз.",res_disc:"Бұл ережелер дәрігердің тексеруін алмастырмайды. Күмәндансаңыз, дәрігерге қаралыңыз.",
+lvs:["","Үйде бақылау","Жоспарлы түрде дәрігерге","2 апта ішінде дерматологқа","Бүгін не ертең дәрігерге","Шұғыл: 103 / 112"],
+lvt:["","Бақылаңыз және күтім жасаңыз","Жоспарлы түрде дәрігерге қаралыңыз","2 апта ішінде дерматологқа жазылыңыз","Бүгін немесе ертең дәрігерге қаралыңыз","Шұғыл: қазір 103 немесе 112-ге қоңырау шалыңыз"],
+lvd:[[],["Жұмсақ, хош иіссіз жуғыш пен ылғалдандырғыш қолданыңыз.","1–2 аптадан кейін бір жарықта түсірілген суреттерді салыстырыңыз.","Жақсармаса, таралса не жаңа белгі шықса, дәрігерге барыңыз."],
+["Жақын апталарда учаскелік дәрігерге не дерматологқа жазылыңыз.","Өзгерістерді журналға жазып, суретке түсіріп отырыңыз.","Нашарласа немесе жаңа белгі шықса, тексеруді қайталаңыз."],
+["Дерматологқа не учаскелік дәрігерге 2 апта ішінде жазылыңыз.","Аумақты күндізгі жарықта, бірдей қашықтықтан суретке түсіріп, журналға сақтаңыз.","Сызбаңыз, сықпаңыз, өз бетіңізше күйдірмеңіз."],
+["Бүгін емханаға не жедел көмек пунктіне хабарласыңыз.","Қызба шықса, тез таралса не тыныс алу қиындаса, 103 немесе 112.","Өз бетіңізше антибиотик не гормонды жақпа қолданбаңыз."],
+["Жедел жәрдем шақырыңыз: 103 немесе 112 (Қазақстан).","Жалғыз қалмаңыз; тыныс алу қиын болса, отырған қалыпта болыңыз.","Жаңа дәріден кейін басталса, оны қабылдауды тоқтатып, дәрігерге айтыңыз."]],
+r_abcde:"Меңде ABCDE белгісі белгіленді",r_mole_ok:"Мең: ABCDE белгісі жоқ, ай сайын бақылап отырыңыз",r_sore:"Жазылмайтын жара: тері обырын не инфекцияны жоққа шығару керек",r_genital:"Жыныс аймағындағы өзгеріс: жыныстық жолмен берілетін инфекцияларға тексерілу керек",r_bp:"Жақында шыққан ауыратын көпіршіктер: вирусқа қарсы ем ерте басталса тиімді",r_sp:"Тез таралуда және ауырады",r_crust:"Бал түстес қабыршақ: бактериялық инфекция болуы мүмкін",r_wl:"Есекжем ұзаққа созылып не қайталанып жүр",r_long:"Өзгеріс 6 аптадан ұзақ сақталуда",r_mid:"Өзгеріс 2 аптадан ұзақ сақталуда",r_child:"Баладағы бөртпе не көпіршік: дәрігерге көрсеткен жөн",r_contag:"Жақындарыңызда да бар: жұқпалы болуы мүмкін, орамал мен киімді бөлек ұстаңыз",r_base:"Шұғыл белгі белгіленбеді",
+abcde_title:"Меңді ABCDE бойынша тексеру",abcde_lead:"Меңге қарап, сәйкес келетін белгіні басыңыз. Бір белгінің өзі дерматологқа көрсетуге жеткілікті.",ab_usual:"Әдеттегі",ab_check:"Тексерту керек",ab_on:"Белгіленді",ab_off:"Белгілеу үшін басыңыз",
+ab_r0:"Белгі жоқ. Меңдерді ай сайын тексеріп отырыңыз.",ab_r1:"Белгі бар: 2 апта ішінде дерматологқа жазылыңыз. Тек дерматоскопия мен биопсия диагнозды анықтайды.",
+ab_how_t:"Ай сайынғы өзін-өзі тексеру",ab_how:["Жарық жерде, толық айна мен қол айнасын пайдаланыңыз.","Бас терісін, табан мен саусақ аралығын, арқаны ұмытпаңыз.","Басқаларына ұқсамайтын «ерекше» меңге назар аударыңыз.","Күмәнді меңді жанына сызғыш қойып суретке түсіріп, журналға сақтаңыз."],
+lib_title:"Аурулар кітапханасы",lib_lead:"Он жиі кездесетін тері ауруы туралы қысқаша анықтама. Дәрі дозалары әдейі берілмеген: оларды дәрігер тағайындайды.",lib_def:"Анықтамасы",lib_signs:"Негізгі белгілері",lib_doc:"Дәрігер не істеуі мүмкін",lib_see:"Қашан дәрігерге бару керек",lib_c:"Жұқпалы",lib_nc:"Жұқпалы емес",
+jour_title:"Журнал",jour_lead:"Сақталған тексерулер тек осы браузерде тұрады.",jour_empty:"Әзірге жазба жоқ. Тексеруден кейін «Журналға сақтау» батырмасын басыңыз.",jour_copy:"CSV көшіру",jour_copied:"CSV көшірілді",jour_sel:"Мәтін төменде белгіленді: Ctrl+C басыңыз",jour_clear:"Барлығын жою",jour_q:"Барлық жазбаны жою керек пе?",yes:"Иә, жою",no:"Жоқ",del:"Жою",nophoto:"фото жоқ",
+csv:["Аты-жөні","Телефон","Күні","Деңгейі","Белгілері","Орны","Ұзақтығы","Жазба"],
+foot:"SkinScan 2.0. Жүйе диагноз қоймайды, тек дәрігерге қаралудың шұғылдығын бағалауға көмектеседі.",
+about:`<h1>Жоба туралы</h1><p>SkinScan — тері белгілері бойынша бағыттаушы. Ол диагноз қоймайды: белгілерге қарай дәрігерге қаншалықты тез бару керегін және оның себебін көрсетеді.</p>
+<h2>1-нұсқадан не өзгерді</h2><ul><li>Кездейсоқ «диагноз» бен жалған «сенімділік %» алынып тасталды. Ескі нұсқа ауруды суретке қарамай, жас пен жынысқа қарай кездейсоқ таңдайтын.</li><li>Енді әр ұсыныс қай жауапқа негізделгені ашық көрсетіледі; ережелер қарапайым және тексеруге болады.</li><li>ЖСН және басқа жеке деректер жиналмайды: тек аты-жөні мен телефон, олар да тек осы браузерде сақталады.</li><li>Қайталау тексерісіндегі қате жойылды: ескі нұсқа JPEG суреттердің басы бірдей болғандықтан, жаңа адамға басқа адамның нәтижесін көрсетуі мүмкін еді.</li><li>Пайдаланушы енгізген мәтін қауіпсіз шығарылады (XSS қатесі түзетілді); туған жылдағы «2025» шегі алынды.</li><li>Дәрі дозалары алынып тасталды: оларды дәрігер тағайындайды.</li></ul>
+<h2>ЖИ моделі және HAM10000</h2><ul><li>HAM10000 — 10 000 ауру түрі емес: ол 7 диагностикалық класқа бөлінген 10 015 дерматоскопиялық сурет. Кластары: akiec, bcc, bkl, df, mel, nv, vasc.</li><li>Суреттердің шамамен 67%-ы кәдімгі мең (nv), сондықтан модель класс салмақтарымен оқытылады және сезімталдық әр класс бойынша бөлек өлшенеді.</li><li>Бір түзілістің бірнеше суреті бар, сондықтан оқыту мен тест жиыны lesion_id бойынша бөлінеді.</li><li>Лицензиясы CC BY-NC 4.0: тек коммерциялық емес мақсатта. Стартапты коммерцияласа, басқа дерек керек.</li><li>Модель телефон суреттерінде, қара терілерде және экзема, псориаз сияқты басқа ауруларда тексерілмеген.</li></ul><h2>Келесі қадамдар</h2><ul><li>Басқа тері ауруларын қамтитын, дәрігерлер белгілеген қосымша деректер.</li><li>Модельді әртүрлі тері түстерінде бөлек тексеру; сезімталдық пен ерекшелікті ашық жариялау (оқыту скрипті metrics.json файлын шығарады).</li><li>Дерматологтармен бірге клиникалық сынақ.</li><li>Медициналық бұйым ретінде тіркеу (ҚР заңнамасы бойынша).</li></ul>
+<h2>Шектеулер</h2><p>Ережелер жалпы медициналық ұсыныстарға негізделген, бірақ дәрігердің тексеруін алмастырмайды. Шұғыл жағдайда 103 немесе 112 нөміріне қоңырау шалыңыз.</p>`},
+ru:{lg_t:"Ход анализа",lg_busy:"Фото анализируется…",lg_rules:"Отмеченные признаки сравниваются с правилами срочности…",lg_rules_ok:"По правилам найдено причин: {k}.",lg_rules_none:"Признаки ещё не отмечены: уровень появится после ответов на вопросы.",lg_load:"Фото получено: {w}×{h} пикселей, {kb} КБ.",lg_q:"Проверяется качество фото: яркость, резкость, размер…",lg_qok:"Качество достаточное: яркость в норме, снимок резкий.",lg_small:"Фото слишком маленькое (меньше 300 пикселей).",lg_dark:"Фото слишком тёмное: лучше переснять при дневном свете.",lg_bright:"Фото пересвечено или снято со вспышкой.",lg_blur:"Фото может быть размытым: наведите фокус на изменение.",lg_wait:"Загружается ИИ-модель…",lg_ready:"ИИ-модель загружена.",lg_nomodel:"ИИ-модель не подключена, поэтому фото проверено только по качеству. Уровень определяется по отмеченным вами признакам.",lg_prep:"Фото приведено к {n}×{n} пикселей (входной размер модели).",lg_tta:"Модель анализирует фото в 4 положениях…",lg_tta_ok:"Модель проанализировала фото в 4 положениях (исходное, по горизонтали, по вертикали, оба) и усреднила результаты.",lg_one:"Модель проанализировала фото.",lg_cal:"Вероятности откалиброваны (T = {t}): чтобы «80%» действительно соответствовало примерно 80%.",lg_top:"Наиболее вероятный тип: {n} ({p}%). Второй: {n2} ({p2}%).",lg_unc:"Максимальная вероятность ниже {p}%: модель не уверена, не опирайтесь на её результат.",lg_mal:"Суммарная вероятность злокачественных и предраковых типов (меланома, карцинома, кератоз): {m}%. Порог: {t}%.",lg_up:"Выше порога, поэтому рекомендация поднята минимум до уровня 3 («к дерматологу в течение 2 недель»).",lg_keep:"Ниже порога, поэтому модель не повысила уровень. Модель никогда не понижает уровень.",lg_final:"Текущий итоговый уровень: {n} — {t}. Он обновится, если изменить признаки.",lg_err:"Модель не смогла проанализировать фото. Попробуйте другое фото.",g_q:"Насколько срочно нужен врач?",sos:"Позвонить 103",r_infant:"Сыпь или пузырьки у ребёнка до года: покажите врачу сегодня",cam_cancel:"Закрыть",cam_shot:"Сделать снимок",cam_switch:"Сменить камеру",cam_tip:"Поместите изменение в центр круга и держите камеру в 10–15 см.",cam_err:"Камера не открылась. Разрешите браузеру доступ к камере или выберите фото из галереи.",q_contact:"Контактные данные",q_contact_hint:"Только ФИО и телефон. Хранятся только в журнале этого браузера и никуда не отправляются.",f_name:"ФИО",f_phone:"Телефон",ph_err:"Неверный номер телефона (10–12 цифр)",mbar:"Смотреть результат",ai_m:"Злокачественное или предрак",ai_b:"Доброкачественное",ai_t:"ИИ-модель (экспериментально)",ai_load:"Модель загружается…",ai_run:"Фото анализируется…",ai_hint:"Модель различает только 7 типов пигментных образований из HAM10000. Проценты откалиброваны на тестовой выборке HAM10000; модель обучена на дерматоскопических снимках, поэтому на фото с телефона точность ниже.",ai_unc:"Модель не уверена: максимальное значение ниже {p}%. Возможно, фото нечёткое или образование не относится ни к одному из 7 типов.",ai_test:"Результат на тесте HAM10000: чувствительность признака «злокачественное» {s}% (95% интервал {a}–{b}%), специфичность {sp}%.",ai_note:"Даже если модель считает образование доброкачественным, уровень рекомендации не снижается.",r_ai:"ИИ-модель нашла сходство со злокачественным или предраковым типом",ai_off:"Модель ещё не подключена: положите обученную модель в папку model/ (см. README).",brand_sub:"Навигатор по симптомам кожи",nav_check:"Проверка",nav_abcde:"Родинка: ABCDE",nav_lib:"Библиотека",nav_jour:"Журнал",nav_about:"О проекте",
+proto_b:"Важно.",proto:"SkinScan не ставит диагноз. Он показывает, насколько срочно нужен врач по отмеченным признакам; ИИ-модель различает только 7 типов родинок и опухолей.",
+legacy:"Старая версия сохранила в этом браузере персональные данные {n} человек (ФИО, ИИН, телефон). Их лучше удалить.",legacy_del:"Удалить старые данные",
+check_title:"Изменение на коже: когда идти к врачу?",check_lead:"Отметьте, что вы заметили. Рекомендация появится сразу, вместе с причинами.",
+q_rf:"Сначала: есть ли опасные признаки?",q_rf_hint:"Если есть хотя бы один, обращайтесь за помощью, не дожидаясь остальных вопросов.",q_look:"На что это похоже?",q_multi:"Можно выбрать несколько.",q_mole:"Есть ли у родинки что-то из этого?",
+q_where:"Где?",q_dur:"Как давно?",q_more:"Что ещё вы заметили?",q_age:"Возрастная группа",q_age_hint:"Необязательно. У младенцев и людей старше 40 некоторые признаки требуют большей срочности.",
+q_photo:"Фото изменения на коже",photo_hint:"Сделайте снимок камерой сейчас или выберите из галереи телефона или компьютера. Если модель подключена, фото анализируется только в этом браузере и никуда не отправляется.",photo_btn:"Перетащите фото сюда",photo_cam:"Снять камерой",photo_gal:"Выбрать из галереи",photo_tip:"Для хорошего снимка: дневной свет, 10–15 см, фокус только на изменении, без вспышки.",photo_remove:"Убрать фото",
+q_note:"Ваша заметка",reset:"Очистить ответы",
+res_lbl:"Уровень срочности",res_empty:"Ответьте на вопросы: рекомендация появится здесь сразу.",res_why:"Почему такая рекомендация",res_do:"Что делать",res_topics:"Темы, которые можно прочитать",res_topics_hint:"Это не диагноз и не вероятность: только темы с похожими признаками.",match:"Похожий признак:",
+res_save:"Сохранить в журнал",res_saved:"Сохранено в журнал",res_full:"Память браузера заполнена: попробуйте сохранить без фото.",res_disc:"Эти правила не заменяют осмотр врача. Если сомневаетесь, обратитесь к врачу.",
+lvs:["","Наблюдать дома","Плановый визит к врачу","К дерматологу в течение 2 недель","К врачу сегодня или завтра","Срочно: 103 / 112"],
+lvt:["","Наблюдайте и ухаживайте за кожей","Плановый визит к врачу","Запишитесь к дерматологу в течение 2 недель","Обратитесь к врачу сегодня или завтра","Срочно: звоните 103 или 112 прямо сейчас"],
+lvd:[[],["Используйте мягкое средство для умывания и увлажняющий крем без отдушек.","Через 1–2 недели сравните фото, снятые при одинаковом свете.","Если не лучше, распространяется или появились новые признаки, обратитесь к врачу."],
+["В ближайшие недели запишитесь к участковому врачу или дерматологу.","Записывайте изменения в журнал и фотографируйте.","Если стало хуже или появились новые признаки, пройдите проверку снова."],
+["Запишитесь к дерматологу или участковому врачу в течение 2 недель.","Сфотографируйте участок при дневном свете с одного расстояния и сохраните в журнал.","Не расчёсывайте, не выдавливайте, не прижигайте самостоятельно."],
+["Сегодня обратитесь в поликлинику или травмпункт.","При температуре, быстром распространении или затруднённом дыхании звоните 103 или 112.","Не используйте самостоятельно антибиотики или гормональные мази."],
+["Вызовите скорую: 103 или 112 (Казахстан).","Не оставайтесь одни; если трудно дышать, сидите.","Если началось после нового лекарства, прекратите его приём и скажите врачу."]],
+r_abcde:"У родинки отмечен признак ABCDE",r_mole_ok:"Родинка без признаков ABCDE: проверяйте раз в месяц",r_sore:"Незаживающая язва: нужно исключить рак кожи или инфекцию",r_genital:"Изменения в области гениталий: нужно обследование на ИППП",r_bp:"Недавние болезненные пузырьки: противовирусное лечение эффективнее, если начать рано",r_sp:"Быстро распространяется и болит",r_crust:"Медовые корочки: возможна бактериальная инфекция",r_wl:"Крапивница длится долго или повторяется",r_long:"Изменения держатся больше 6 недель",r_mid:"Изменения держатся больше 2 недель",r_child:"Сыпь или пузырьки у ребёнка: лучше показать врачу",r_contag:"У близких то же самое: возможно, заразно, используйте отдельные полотенца и одежду",r_base:"Тревожных признаков не отмечено",
+abcde_title:"Проверка родинки по ABCDE",abcde_lead:"Посмотрите на родинку и нажмите на признак, который совпадает. Даже одного признака достаточно, чтобы показать её дерматологу.",ab_usual:"Обычно",ab_check:"Стоит проверить",ab_on:"Отмечено",ab_off:"Нажмите, чтобы отметить",
+ab_r0:"Признаков нет. Осматривайте родинки раз в месяц.",ab_r1:"Есть признак: запишитесь к дерматологу в течение 2 недель. Диагноз ставят только дерматоскопия и биопсия.",
+ab_how_t:"Ежемесячный самоосмотр",ab_how:["При хорошем свете, с большим и ручным зеркалом.","Не забудьте кожу головы, стопы, промежутки между пальцами, спину.","Обратите внимание на «гадкого утёнка»: родинку, не похожую на остальные.","Сфотографируйте сомнительную родинку рядом с линейкой и сохраните в журнал."],
+lib_title:"Библиотека заболеваний",lib_lead:"Краткая справка о десяти частых кожных заболеваниях. Дозы лекарств намеренно не указаны: их назначает врач.",lib_def:"Определение",lib_signs:"Основные признаки",lib_doc:"Что может сделать врач",lib_see:"Когда идти к врачу",lib_c:"Заразно",lib_nc:"Не заразно",
+jour_title:"Журнал",jour_lead:"Сохранённые проверки хранятся только в этом браузере.",jour_empty:"Записей пока нет. После проверки нажмите «Сохранить в журнал».",jour_copy:"Копировать CSV",jour_copied:"CSV скопирован",jour_sel:"Текст выделен ниже: нажмите Ctrl+C",jour_clear:"Удалить всё",jour_q:"Удалить все записи?",yes:"Да, удалить",no:"Нет",del:"Удалить",nophoto:"нет фото",
+csv:["ФИО","Телефон","Дата","Уровень","Признаки","Место","Длительность","Заметка"],
+foot:"SkinScan 2.0. Система не ставит диагноз, а лишь помогает оценить, насколько срочно нужен врач.",
+about:`<h1>О проекте</h1><p>SkinScan — навигатор по симптомам кожи. Он не ставит диагноз: по отмеченным признакам он показывает, насколько срочно нужен врач, и объясняет почему.</p>
+<h2>Что изменилось по сравнению с версией 1</h2><ul><li>Убраны случайный «диагноз» и ложная «уверенность %». Старая версия выбирала болезнь случайно по возрасту и полу, не глядя на фото.</li><li>Теперь у каждой рекомендации видно, на каком ответе она основана; правила простые и проверяемые.</li><li>ИИН и другие персональные данные не собираются: только ФИО и телефон, и те хранятся только в этом браузере.</li><li>Исправлена ошибка проверки повторов: начало у JPEG-файлов одинаковое, и старая версия могла показать новому человеку чужой результат.</li><li>Введённый текст выводится безопасно (исправлена XSS); убран предел «2025» в годе рождения.</li><li>Убраны дозы лекарств: их назначает врач.</li></ul>
+<h2>ИИ-модель и HAM10000</h2><ul><li>HAM10000 — это не 10 000 болезней, а 10 015 дерматоскопических снимков в 7 диагностических классах: akiec, bcc, bkl, df, mel, nv, vasc.</li><li>Около 67% снимков — обычные родинки (nv), поэтому модель обучается с весами классов, а чувствительность измеряется по каждому классу отдельно.</li><li>У одного образования бывает несколько снимков, поэтому обучающая и тестовая выборки делятся по lesion_id.</li><li>Лицензия CC BY-NC 4.0: только некоммерческое использование. Для коммерческого стартапа нужны другие данные.</li><li>Модель не проверялась на фото с телефона, на тёмной коже и на других болезнях вроде экземы или псориаза.</li></ul><h2>Следующие шаги</h2><ul><li>Дополнительные размеченные врачами данные о других кожных заболеваниях.</li><li>Отдельная проверка модели на разных цветах кожи; открытая публикация чувствительности и специфичности.</li><li>Клиническое испытание вместе с дерматологами.</li><li>Регистрация как медицинского изделия (по законодательству РК).</li></ul>
+<h2>Ограничения</h2><p>Правила опираются на общие медицинские рекомендации, но не заменяют осмотр врача. В экстренной ситуации звоните 103 или 112.</p>`},
+en:{lg_t:"Analysis steps",lg_busy:"Analysing the photo…",lg_rules:"Comparing the signs you ticked with the urgency rules…",lg_rules_ok:"Matching reasons found: {k}.",lg_rules_none:"No signs ticked yet: the level appears once you answer the questions.",lg_load:"Photo received: {w}×{h} pixels, {kb} KB.",lg_q:"Checking photo quality: brightness, sharpness, size…",lg_qok:"Quality is good enough: normal brightness, sharp image.",lg_small:"The photo is very small (under 300 pixels).",lg_dark:"The photo is too dark: retake it in daylight.",lg_bright:"The photo is overexposed or taken with flash.",lg_blur:"The photo may be blurred: focus on the change.",lg_wait:"Loading the AI model…",lg_ready:"AI model loaded.",lg_nomodel:"No AI model is connected, so the photo was checked for quality only. The level comes from the signs you ticked.",lg_prep:"Photo resized to {n}×{n} pixels (the model's input size).",lg_tta:"The model is analysing the photo in 4 orientations…",lg_tta_ok:"The model analysed the photo in 4 orientations (original, horizontal, vertical, both) and averaged the results.",lg_one:"The model analysed the photo.",lg_cal:"Probabilities calibrated (T = {t}), so that “80%” really means about 80%.",lg_top:"Most likely type: {n} ({p}%). Second: {n2} ({p2}%).",lg_unc:"The top probability is below {p}%: the model is unsure, don't rely on it.",lg_mal:"Combined probability of malignant and pre-cancerous types (melanoma, carcinoma, keratosis): {m}%. Threshold: {t}%.",lg_up:"Above the threshold, so the advice was raised to at least level 3 (“dermatologist within 2 weeks”).",lg_keep:"Below the threshold, so the model did not raise the level. The model never lowers it.",lg_final:"Current overall level: {n} — {t}. It updates if you change the signs.",lg_err:"The model couldn't analyse the photo. Try another one.",g_q:"How soon do you need a doctor?",sos:"Call 103",r_infant:"Rash or blisters in a baby under 1: see a doctor today",cam_cancel:"Close",cam_shot:"Take photo",cam_switch:"Switch camera",cam_tip:"Put the change in the centre of the circle and hold the camera 10–15 cm away.",cam_err:"The camera didn't open. Allow camera access in your browser, or choose a photo from the gallery.",q_contact:"Contact details",q_contact_hint:"Only name and phone. Kept only in this browser's journal, sent nowhere.",f_name:"Full name",f_phone:"Phone",ph_err:"Phone number looks wrong (10–12 digits)",mbar:"See result",ai_m:"Malignant or pre-cancer",ai_b:"Benign",ai_t:"AI model (experimental)",ai_load:"Loading model…",ai_run:"Analysing photo…",ai_hint:"The model tells apart only 7 kinds of pigmented lesion from HAM10000. Percentages are calibrated on the HAM10000 test set; it was trained on dermatoscope images, so phone photos are less accurate.",ai_unc:"The model is unsure: its top value is below {p}%. The photo may be blurred, or the change is none of the 7 types.",ai_test:"HAM10000 test result: “malignant” flag sensitivity {s}% (95% interval {a}–{b}%), specificity {sp}%.",ai_note:"Even when the model says benign, the advice level is never lowered.",r_ai:"The AI model found a resemblance to a malignant or pre-cancerous type",ai_off:"No model connected yet: put a trained model in the model/ folder (see README).",brand_sub:"Skin symptom guide",nav_check:"Check",nav_abcde:"Mole: ABCDE",nav_lib:"Library",nav_jour:"Journal",nav_about:"About",
+proto_b:"Please note.",proto:"SkinScan does not diagnose. It shows how soon to see a doctor from the signs you tick; the AI model only tells apart 7 kinds of moles and tumours.",
+legacy:"The old version stored personal data of {n} people (name, ID number, phone) in this browser. It's best to delete it.",legacy_del:"Delete old data",
+check_title:"A change on your skin: when to see a doctor?",check_lead:"Tick what you've noticed. The advice appears at once, with its reasons.",
+q_rf:"First: any danger signs?",q_rf_hint:"If even one applies, get help now without waiting for the other questions.",q_look:"What does it look like?",q_multi:"You can pick several.",q_mole:"Does the mole have any of these?",
+q_where:"Where?",q_dur:"How long?",q_more:"Anything else?",q_age:"Age group",q_age_hint:"Optional. In babies and people over 40, some signs are more urgent.",
+q_photo:"Photo of the skin change",photo_hint:"Take one with the camera now, or pick from your phone or computer gallery. If a model is connected, the photo is analysed only in this browser and sent nowhere.",photo_btn:"Drop a photo here",photo_cam:"Take photo",photo_gal:"Choose from gallery",photo_tip:"For a good photo: daylight, 10–15 cm away, focus on the change only, no flash.",photo_remove:"Remove photo",
+q_note:"Your note",reset:"Clear answers",
+res_lbl:"Urgency",res_empty:"Answer the questions: the advice appears here straight away.",res_why:"Why this advice",res_do:"What to do",res_topics:"Topics you can read about",res_topics_hint:"Not a diagnosis or a probability: only topics with similar signs.",match:"Similar sign:",
+res_save:"Save to journal",res_saved:"Saved to journal",res_full:"Browser storage is full: try saving without the photo.",res_disc:"These rules don't replace a doctor's examination. If in doubt, see a doctor.",
+lvs:["","Watch at home","Routine doctor visit","Dermatologist within 2 weeks","Doctor today or tomorrow","Emergency: 103 / 112"],
+lvt:["","Watch it and look after your skin","Book a routine doctor's visit","See a dermatologist within 2 weeks","See a doctor today or tomorrow","Emergency: call 103 or 112 now"],
+lvd:[[],["Use a gentle, fragrance-free cleanser and moisturiser.","After 1–2 weeks compare photos taken in the same light.","If it isn't better, spreads, or new signs appear, see a doctor."],
+["Book your GP or a dermatologist in the coming weeks.","Keep notes and photos in the journal.","If it gets worse or new signs appear, run the check again."],
+["Book a dermatologist or GP within 2 weeks.","Photograph the area in daylight from the same distance and save it in the journal.","Don't scratch, squeeze or burn it off yourself."],
+["Contact a clinic or urgent care today.","If you get a fever, it spreads fast or breathing gets hard, call 103 or 112.","Don't start antibiotics or steroid creams on your own."],
+["Call an ambulance: 103 or 112 (Kazakhstan), or your local emergency number.","Don't stay alone; if breathing is hard, sit upright.","If it began after a new medicine, stop it and tell the doctor."]],
+r_abcde:"A mole shows an ABCDE sign",r_mole_ok:"Mole with no ABCDE sign: check it monthly",r_sore:"A sore that isn't healing: skin cancer or infection must be ruled out",r_genital:"A change in the genital area: testing for STIs is needed",r_bp:"Recent painful blisters: antiviral treatment works best when started early",r_sp:"Spreading fast and painful",r_crust:"Honey-coloured crusts: possibly a bacterial infection",r_wl:"Hives lasting long or keep returning",r_long:"The change has lasted over 6 weeks",r_mid:"The change has lasted over 2 weeks",r_child:"Rash or blisters in a child: best shown to a doctor",r_contag:"People close to you have it: may be contagious, keep towels and clothes separate",r_base:"No urgent sign selected",
+abcde_title:"ABCDE mole check",abcde_lead:"Look at the mole and tap each sign that matches. Even one sign is enough to show it to a dermatologist.",ab_usual:"Usual",ab_check:"Get checked",ab_on:"Marked",ab_off:"Tap to mark",
+ab_r0:"No signs. Check your moles once a month.",ab_r1:"A sign is present: see a dermatologist within 2 weeks. Only dermoscopy and biopsy give a diagnosis.",
+ab_how_t:"Monthly self-check",ab_how:["Use good light, a full-length mirror and a hand mirror.","Don't forget scalp, soles, between toes, and your back.","Watch for the 'ugly duckling': a mole unlike the others.","Photograph a doubtful mole next to a ruler and save it in the journal."],
+lib_title:"Condition library",lib_lead:"Short notes on ten common skin conditions. Medicine doses are left out on purpose: a doctor prescribes them.",lib_def:"Definition",lib_signs:"Main signs",lib_doc:"What a doctor may do",lib_see:"When to see a doctor",lib_c:"Contagious",lib_nc:"Not contagious",
+jour_title:"Journal",jour_lead:"Saved checks stay only in this browser.",jour_empty:"No entries yet. After a check, press “Save to journal”.",jour_copy:"Copy CSV",jour_copied:"CSV copied",jour_sel:"Text selected below: press Ctrl+C",jour_clear:"Delete all",jour_q:"Delete every entry?",yes:"Yes, delete",no:"No",del:"Delete",nophoto:"no photo",
+csv:["Name","Phone","Date","Level","Signs","Location","Duration","Note"],
+foot:"SkinScan 2.0. It gives no diagnosis; it only helps judge how soon to see a doctor.",
+about:`<h1>About</h1><p>SkinScan is a skin symptom guide. It gives no diagnosis: from the signs ticked it shows how soon a doctor is needed, and why.</p>
+<h2>What changed since version 1</h2><ul><li>The random “diagnosis” and fake “confidence %” are gone. The old version picked a disease at random by age and sex, without looking at the photo.</li><li>Each piece of advice now shows which answer it rests on; the rules are simple and checkable.</li><li>No ID number or other personal data is collected: only name and phone, kept only in this browser.</li><li>Fixed the duplicate check: JPEG files share the same opening bytes, so the old version could show a new person someone else's result.</li><li>Typed text is shown safely (XSS fixed); the “2025” birth-year cap is gone.</li><li>Medicine doses removed: a doctor prescribes them.</li></ul>
+<h2>The AI model and HAM10000</h2><ul><li>HAM10000 is not 10,000 diseases: it is 10,015 dermatoscope images in 7 diagnostic classes: akiec, bcc, bkl, df, mel, nv, vasc.</li><li>About 67% of images are common moles (nv), so the model trains with class weights and sensitivity is measured per class.</li><li>One lesion can have several images, so training and test sets are split by lesion_id.</li><li>Licence CC BY-NC 4.0: non-commercial use only. A commercial startup needs other data.</li><li>The model is untested on phone photos, darker skin, and other conditions such as eczema or psoriasis.</li></ul><h2>Next steps</h2><ul><li>More doctor-labelled data covering other skin conditions.</li><li>Testing the model separately across skin tones; publishing sensitivity and specificity openly.</li><li>A clinical trial with dermatologists.</li><li>Registration as a medical device (under Kazakhstan law).</li></ul>
+<h2>Limits</h2><p>The rules follow general medical advice but don't replace a doctor's examination. In an emergency call 103 or 112.</p>`}
+};
+
+const O={
+rf:[{k:"air",l:5,kk:"Ерін, тіл немесе тамақ ісінді; тыныс алу не жұту қиын",ru:"Отёк губ, языка или горла; трудно дышать или глотать",en:"Swollen lips, tongue or throat; hard to breathe or swallow"},
+{k:"fever",l:5,kk:"Қызба және бөртпе тез таралуда немесе стақанмен басқанда ағармайды",ru:"Температура и сыпь быстро распространяется или не бледнеет при надавливании стаканом",en:"Fever with a rash that spreads fast or doesn't fade when pressed with a glass"},
+{k:"peel",l:5,kk:"Тері кең аумақта көпіршіктеніп не сыдырылуда (әсіресе жаңа дәріден кейін)",ru:"Кожа на большой площади покрывается пузырями или отслаивается (особенно после нового лекарства)",en:"Skin blistering or peeling over a large area (especially after a new medicine)"},
+{k:"cell",l:4,kk:"Аумақ ысып, ісініп, ауырады, қызарғаны тез үлкеюде",ru:"Участок горячий, отёчный, болит, покраснение быстро растёт",en:"Area is hot, swollen and painful, redness spreading fast"},
+{k:"eye",l:4,kk:"Көз айналасында көпіршіктер не ауырсыну",ru:"Пузырьки или боль вокруг глаза",en:"Blisters or pain around the eye"}],
+look:[{k:"mole",kk:"Мең немесе қара дақ",ru:"Родинка или тёмное пятно",en:"Mole or dark spot"},{k:"rash",kk:"Қызыл дақтар, бөртпе",ru:"Красные пятна, сыпь",en:"Red patches or rash"},{k:"wheals",kk:"Қышитын бөрткен дөңестер (қалақай шаққандай)",ru:"Зудящие волдыри, как от крапивы",en:"Itchy raised welts, like a nettle sting"},{k:"blisters",kk:"Сұйықтығы бар көпіршіктер",ru:"Пузырьки с жидкостью",en:"Fluid-filled blisters"},{k:"crust",kk:"Бал түстес қабыршақ",ru:"Медово-жёлтые корочки",en:"Honey-coloured crusts"},{k:"scaly",kk:"Күміс қабыршақты томпақ дақтар",ru:"Выпуклые бляшки с серебристыми чешуйками",en:"Raised plaques with silvery scale"},{k:"ring",kk:"Шеті қабыршақты сақина тәрізді дақ",ru:"Кольцевидное пятно с шелушащимся краем",en:"Ring-shaped patch with scaly edge"},{k:"pimples",kk:"Безеу, қара нүктелер",ru:"Прыщи, чёрные точки",en:"Pimples, blackheads"},{k:"white",kk:"Түссізденген ақ дақтар",ru:"Белые обесцвеченные пятна",en:"White, depigmented patches"},{k:"sore",kk:"Жазылмайтын жара не ойық",ru:"Незаживающая язвочка или эрозия",en:"Sore or ulcer that isn't healing"},{k:"dry",kk:"Құрғақ, қатты қышитын тері",ru:"Сухая, сильно зудящая кожа",en:"Dry, very itchy skin"}],
+ab:[{k:"a",kk:"A: жартылары бір-біріне ұқсамайды",ru:"A: половинки не совпадают",en:"A: the halves don't match"},{k:"b",kk:"B: шеті тегіс емес, бұжыр",ru:"B: неровный, рваный край",en:"B: ragged or notched border"},{k:"c",kk:"C: бірнеше түс (қоңыр, қара, қызыл, көк)",ru:"C: несколько цветов (коричневый, чёрный, красный, синий)",en:"C: several colours (brown, black, red, blue)"},{k:"d",kk:"D: диаметрі 6 мм-ден үлкен",ru:"D: диаметр больше 6 мм",en:"D: wider than 6 mm"},{k:"e",kk:"E: көлемі, пішіні не түсі өзгеруде",ru:"E: меняет размер, форму или цвет",en:"E: changing in size, shape or colour"},{k:"bleed",kk:"Қанайды, қышиды не қабыршақтанады",ru:"Кровоточит, зудит или покрывается корочкой",en:"Bleeds, itches or crusts"},{k:"new",kk:"Жаңа пайда болған мең (әсіресе 40 жастан кейін)",ru:"Новая родинка (особенно после 40 лет)",en:"A new mole (especially after age 40)"}],
+loc:[{k:"face",kk:"Бет",ru:"Лицо",en:"Face"},{k:"scalp",kk:"Бас терісі",ru:"Кожа головы",en:"Scalp"},{k:"limbs",kk:"Қол, аяқ",ru:"Руки, ноги",en:"Arms, legs"},{k:"trunk",kk:"Кеуде, арқа",ru:"Грудь, спина",en:"Chest, back"},{k:"folds",kk:"Тері қатпарлары",ru:"Кожные складки",en:"Skin folds"},{k:"genital",kk:"Жыныс мүшелері аймағы",ru:"Область половых органов",en:"Genital area"}],
+dur:[{k:"d2",kk:"2 күннен аз",ru:"Меньше 2 дней",en:"Under 2 days"},{k:"d14",kk:"2–14 күн",ru:"2–14 дней",en:"2–14 days"},{k:"w6",kk:"2–6 апта",ru:"2–6 недель",en:"2–6 weeks"},{k:"long",kk:"6 аптадан көп",ru:"Больше 6 недель",en:"Over 6 weeks"}],
+more:[{k:"itch",kk:"Қышиды",ru:"Зудит",en:"Itches"},{k:"pain",kk:"Ауырады",ru:"Болит",en:"Hurts"},{k:"spread",kk:"Таралып жатыр",ru:"Распространяется",en:"Spreading"},{k:"others",kk:"Жақындарымда да бар",ru:"У близких то же самое",en:"People close to me have it"},{k:"recur",kk:"Бұрын да қайталанған",ru:"Уже повторялось",en:"Has happened before"}],
+age:[{k:"infant",kk:"1 жасқа дейін",ru:"До 1 года",en:"Under 1"},{k:"child",kk:"1–11",ru:"1–11",en:"1–11"},{k:"teen",kk:"12–17",ru:"12–17",en:"12–17"},{k:"young",kk:"18–39",ru:"18–39",en:"18–39"},{k:"mid",kk:"40–64",ru:"40–64",en:"40–64"},{k:"senior",kk:"65+",ru:"65+",en:"65+"}]
+};
+
+const DB=[
+{id:"imp",tags:["crust","blisters"],c:1,kk:{n:"Импетиго",cat:"Бактериялық инфекция",def:"Стафилококк не стрептококк тудыратын терінің беткей инфекциясы. Балаларда жиі кездеседі, жанасу арқылы оңай жұғады.",s:["Қызыл дақтың орнында тез жарылатын көпіршік","Бал түстес сарғыш қабыршақ","Көбіне бет, мұрын мен ауыз айналасы, қол"],doc:["Антибиотикті жақпа не таблетка, тек дәрігердің тағайындауымен","Қабыршақты жылы сумен жұмсартып, ақырын тазалау"],see:"Импетиго күдігі болса, антибиотик керек пе, жоқ па, дәрігер шешеді. Жазылғанша балабақшаға не мектепке бармаған жөн."},
+ru:{n:"Импетиго",cat:"Бактериальная инфекция",def:"Поверхностная инфекция кожи, вызываемая стафилококком или стрептококком. Чаще у детей, легко передаётся при контакте.",s:["Пузырёк на месте красного пятна, быстро лопается","Медово-жёлтые корочки","Чаще лицо, вокруг носа и рта, руки"],doc:["Антибактериальная мазь или таблетки, только по назначению врача","Размягчение корок тёплой водой и бережное очищение"],see:"При подозрении на импетиго врач решит, нужен ли антибиотик. До заживления лучше не ходить в сад или школу."},
+en:{n:"Impetigo",cat:"Bacterial infection",def:"A superficial skin infection caused by staph or strep bacteria. Most common in children and spreads easily by contact.",s:["A blister on a red spot that bursts quickly","Honey-coloured crusts","Usually face, around nose and mouth, hands"],doc:["Antibiotic ointment or tablets, prescribed by a doctor","Softening crusts with warm water and cleaning gently"],see:"A doctor decides whether antibiotics are needed. Keep children home from nursery or school until healed."}},
+{id:"hsv",tags:["blisters"],c:1,kk:{n:"Жай герпес",cat:"Вирустық инфекция",def:"HSV-1 не HSV-2 вирусы тудыратын инфекция. Вирус жүйке жасушаларында өмір бойы сақталып, стресс не суық тию кезінде қайта белсенеді.",s:["Көпіршік шықпас бұрын шаншу, күйдіру, қышу","Ерінде не жыныс аймағында топталған мөлдір көпіршіктер","7–10 күнде қабыршақтанып жазылады"],doc:["Вирусқа қарсы дәрі (таблетка не крем); ерте бастаған тиімді","Жиі қайталанса, дәрігер алдын алу емін ұсынуы мүмкін"],see:"Алғаш рет шықса, жыныс аймағында не көз маңында болса, немесе иммунитет әлсіз болса, дәрігерге барыңыз."},
+ru:{n:"Простой герпес",cat:"Вирусная инфекция",def:"Инфекция, вызываемая вирусом HSV-1 или HSV-2. Вирус пожизненно сохраняется в нервных клетках и активируется при стрессе или простуде.",s:["Покалывание, жжение, зуд до появления пузырьков","Сгруппированные прозрачные пузырьки на губах или в области гениталий","Через 7–10 дней покрываются корочкой и заживают"],doc:["Противовирусные препараты (таблетки или крем); эффективнее при раннем начале","При частых рецидивах врач может предложить профилактическое лечение"],see:"Если впервые, в области гениталий, возле глаза или при ослабленном иммунитете, обратитесь к врачу."},
+en:{n:"Herpes simplex",cat:"Viral infection",def:"Infection with HSV-1 or HSV-2. The virus stays in nerve cells for life and reactivates with stress or a cold.",s:["Tingling, burning or itching before blisters appear","Clusters of clear blisters on the lips or genitals","Crust over and heal in 7–10 days"],doc:["Antiviral tablets or cream; best when started early","For frequent outbreaks, a doctor may suggest preventive treatment"],see:"See a doctor for a first outbreak, genital or near-eye blisters, or a weakened immune system."}},
+{id:"tin",tags:["ring"],c:1,kk:{n:"Дерматофития (теміреткі)",cat:"Саңырауқұлақ инфекциясы",def:"Терінің, тырнақтың не бас терісінің саңырауқұлақ инфекциясы. Ылғалды орталарда, мысалы бассейн мен ортақ душта, жұғады.",s:["Шеті қабыршақты, ортасы ағарған сақина тәрізді дақ","Қышу","Саусақ арасындағы жарықтар, тырнақтың қалыңдап сарғаюы"],doc:["Саңырауқұлаққа қарсы крем; кең таралса не тырнақта болса, таблетка","Дәрігер кейде қырынды алып, микроскоппен тексереді"],see:"2 апта крем жаққанда жақсармаса, бас терісінде не тырнақта болса, дәрігерге барыңыз."},
+ru:{n:"Дерматофития (стригущий лишай)",cat:"Грибковая инфекция",def:"Грибковая инфекция кожи, ногтей или волосистой части головы. Передаётся во влажной среде, например в бассейне и общем душе.",s:["Кольцевидное пятно с шелушащимся краем и светлым центром","Зуд","Трещины между пальцами, утолщение и пожелтение ногтей"],doc:["Противогрибковый крем; при распространённой форме или поражении ногтей таблетки","Врач может взять соскоб для микроскопии"],see:"Если за 2 недели крема нет улучшения или поражены голова либо ногти, обратитесь к врачу."},
+en:{n:"Tinea (ringworm)",cat:"Fungal infection",def:"A fungal infection of skin, nails or scalp, picked up in damp places such as pools and shared showers.",s:["Ring-shaped patch with a scaly edge and clearer centre","Itching","Cracks between toes, thick yellow nails"],doc:["Antifungal cream; tablets for widespread, scalp or nail infection","A doctor may take a scraping to check under the microscope"],see:"See a doctor if 2 weeks of cream doesn't help, or if scalp or nails are involved."}},
+{id:"acn",tags:["pimples"],c:0,kk:{n:"Безеу (акне)",cat:"Қабыну ауруы",def:"Май бездері мен түк фолликулдарының бітелуінен болатын созылмалы қабыну. Жасөспірімдерде жиі, бірақ кез келген жаста болады.",s:["Ашық не жабық комедондар (қара және ақ нүктелер)","Қызыл түйіндер мен іріңді безеулер","Бет, кеуде, арқа"],doc:["Сыртқы ем: бензоил пероксид, ретиноидтар","Ауыр түрінде дәрігер тағайындайтын таблеткалар (кейбірі тек дерматолог бақылауымен)"],see:"Безеу терең, ауыратын болса, із қалдырса не көңіл-күйге әсер етсе, дерматологқа барыңыз."},
+ru:{n:"Акне (угревая болезнь)",cat:"Воспалительное заболевание",def:"Хроническое воспаление из-за закупорки сальных желёз и волосяных фолликулов. Часто у подростков, но бывает в любом возрасте.",s:["Открытые и закрытые комедоны (чёрные и белые точки)","Красные папулы и гнойнички","Лицо, грудь, спина"],doc:["Наружное лечение: бензоилпероксид, ретиноиды","При тяжёлой форме таблетки по назначению врача (некоторые только под контролем дерматолога)"],see:"Если высыпания глубокие, болезненные, оставляют рубцы или влияют на настроение, обратитесь к дерматологу."},
+en:{n:"Acne",cat:"Inflammatory condition",def:"Chronic inflammation from blocked oil glands and hair follicles. Common in teenagers but possible at any age.",s:["Open and closed comedones (blackheads, whiteheads)","Red bumps and pus-filled spots","Face, chest, back"],doc:["Topical treatment: benzoyl peroxide, retinoids","For severe acne, tablets prescribed by a doctor (some only under a dermatologist)"],see:"See a dermatologist if spots are deep, painful, scarring, or affecting your mood."}},
+{id:"ecz",tags:["dry","rash"],c:0,kk:{n:"Экзема (атопиялық дерматит)",cat:"Қабыну ауруы",def:"Тері тосқауылы әлсіреп, тері құрғап, қышитын созылмалы ауру. Көбіне балалық шақта басталады.",s:["Қатты қышу, әсіресе түнде","Шынтақ пен тізе бүгілетін жердегі қызыл не қоңыр-сұр дақтар","Құрғақ, қалыңдаған, кейде су шығатын тері"],doc:["Күнделікті ылғалдандыратын крем (эмолент): емнің негізі","Өршу кезінде қабынуға қарсы жақпалар, дәрігер тағайындайды"],see:"Ұйқыға кедергі болса, тері сулап не іріңдесе, кремдер көмектеспесе, дәрігерге барыңыз."},
+ru:{n:"Экзема (атопический дерматит)",cat:"Воспалительное заболевание",def:"Хроническое заболевание с ослабленным кожным барьером: кожа сухая и зудит. Обычно начинается в детстве.",s:["Сильный зуд, особенно ночью","Красные или буровато-серые пятна на сгибах локтей и колен","Сухая, утолщённая, иногда мокнущая кожа"],doc:["Ежедневный увлажняющий крем (эмолент): основа лечения","При обострении противовоспалительные мази по назначению врача"],see:"Если мешает спать, кожа мокнет или гноится, кремы не помогают, обратитесь к врачу."},
+en:{n:"Eczema (atopic dermatitis)",cat:"Inflammatory condition",def:"A long-term condition where a weak skin barrier leaves skin dry and itchy. Usually starts in childhood.",s:["Intense itch, worse at night","Red or brownish-grey patches in elbow and knee creases","Dry, thickened, sometimes weeping skin"],doc:["Daily moisturiser (emollient): the basis of treatment","Anti-inflammatory ointments for flares, prescribed by a doctor"],see:"See a doctor if it disturbs sleep, weeps or looks infected, or creams don't help."}},
+{id:"urt",tags:["wheals"],c:0,kk:{n:"Есекжем (крапивница)",cat:"Аллергиялық реакция",def:"Гистамин бөлінуінен терідегі қышитын бөрткен дөңестер. Тамақ, дәрі, жәндік шағуы, суық не ыстық себеп болуы мүмкін.",s:["Шеті анық, бөрткен, қышитын дөңестер","Бір жерден жоғалып, 24 сағат ішінде басқа жерден шығады","Ерін, тіл, тамақ ісінсе, бұл шұғыл жағдай"],doc:["Антигистаминдік дәрілер","Себебін анықтау; 6 аптадан ұзақ созылса, аллерголог не дерматолог"],see:"Тыныс алу қиындаса не ерін, тіл ісінсе, дереу 103 не 112. Жиі қайталанса, дәрігерге барыңыз."},
+ru:{n:"Крапивница",cat:"Аллергическая реакция",def:"Зудящие волдыри на коже из-за выброса гистамина. Причиной могут быть еда, лекарства, укусы насекомых, холод или жара.",s:["Чётко очерченные, приподнятые, зудящие волдыри","Исчезают в одном месте и в течение 24 часов появляются в другом","Отёк губ, языка, горла: неотложное состояние"],doc:["Антигистаминные препараты","Поиск причины; если дольше 6 недель, к аллергологу или дерматологу"],see:"Если трудно дышать или отекают губы и язык, сразу 103 или 112. При частых повторах обратитесь к врачу."},
+en:{n:"Urticaria (hives)",cat:"Allergic reaction",def:"Itchy raised welts caused by histamine release. Triggers include food, medicines, insect stings, cold or heat.",s:["Sharply outlined, raised, itchy welts","Fade in one place and appear elsewhere within 24 hours","Swelling of lips, tongue or throat is an emergency"],doc:["Antihistamines","Finding the trigger; if it lasts over 6 weeks, an allergist or dermatologist"],see:"Trouble breathing or swollen lips or tongue: call 103 or 112 at once. See a doctor if it keeps returning."}},
+{id:"pso",tags:["scaly"],c:0,kk:{n:"Псориаз",cat:"Аутоиммундық ауру",def:"Тері жасушалары тым жылдам жаңаратын созылмалы аутоиммундық ауру. Жұқпалы емес; толық жазылмайды, бірақ жақсы бақыланады.",s:["Шынтақ, тізе, бас терісі, бел тұсындағы қызыл томпақ бляшкалар","Күміс-ақ қабыршақ","Тырнақтағы шұқыршақтар; кейде буын ауруы"],doc:["Сыртқы кремдер, фототерапия","Ауыр жағдайда жүйелі және биологиялық препараттар, дерматолог бақылауымен"],see:"Алғаш рет күдік туса не буын ауырса, дерматологқа барыңыз."},
+ru:{n:"Псориаз",cat:"Аутоиммунное заболевание",def:"Хроническое аутоиммунное заболевание, при котором клетки кожи обновляются слишком быстро. Не заразно; полностью не излечивается, но хорошо контролируется.",s:["Красные выпуклые бляшки на локтях, коленях, голове, пояснице","Серебристо-белые чешуйки","Точечные вдавления на ногтях; иногда боль в суставах"],doc:["Наружные кремы, фототерапия","При тяжёлом течении системные и биологические препараты под контролем дерматолога"],see:"При первом подозрении или боли в суставах обратитесь к дерматологу."},
+en:{n:"Psoriasis",cat:"Autoimmune condition",def:"A chronic autoimmune condition where skin cells renew too fast. Not contagious; not curable, but well controlled.",s:["Raised red plaques on elbows, knees, scalp, lower back","Silvery-white scale","Pitted nails; sometimes joint pain"],doc:["Topical creams, phototherapy","For severe disease, systemic and biologic medicines under a dermatologist"],see:"See a dermatologist if you suspect it for the first time or have joint pain."}},
+{id:"vit",tags:["white"],c:0,kk:{n:"Витилиго",cat:"Аутоиммундық ауру",def:"Пигмент жасушалары (меланоциттер) жойылып, терідегі ақ дақтар пайда болады. Жұқпалы емес және денсаулыққа тікелей қауіп төндірмейді.",s:["Сүттей ақ, шеті анық дақтар","Бет, қол, шынтақ, тізе","Ауырмайды, қышымайды"],doc:["Сыртқы кремдер, фототерапия","Ақ дақтарды күннен қорғау (SPF 50+)"],see:"Ақ дақтар жаңадан пайда болса не тез таралса, дерматологқа барыңыз."},
+ru:{n:"Витилиго",cat:"Аутоиммунное заболевание",def:"Разрушение пигментных клеток (меланоцитов) приводит к белым пятнам на коже. Не заразно и не угрожает здоровью напрямую.",s:["Молочно-белые пятна с чёткими краями","Лицо, руки, локти, колени","Не болят и не зудят"],doc:["Наружные кремы, фототерапия","Защита белых участков от солнца (SPF 50+)"],see:"Если белые пятна появились впервые или быстро распространяются, обратитесь к дерматологу."},
+en:{n:"Vitiligo",cat:"Autoimmune condition",def:"Loss of pigment cells (melanocytes) causes white patches. Not contagious and not directly harmful to health.",s:["Milk-white patches with sharp edges","Face, hands, elbows, knees","No pain or itch"],doc:["Topical creams, phototherapy","Protecting white patches from sun (SPF 50+)"],see:"See a dermatologist if new white patches appear or spread quickly."}},
+{id:"mel",tags:["mole"],c:0,kk:{n:"Меланома",cat:"Қатерлі ісік",def:"Пигмент жасушаларынан дамитын тері обыры. Ерте анықталса, жақсы емделеді; кеш анықталса, ішкі ағзаларға таралуы мүмкін.",s:["ABCDE белгілері: асимметрия, бұжыр шет, бірнеше түс, 6 мм-ден үлкен, өзгеріс","Жаңа пайда болған не басқаларына ұқсамайтын мең","Қанау, қабыршақтану"],doc:["Дерматоскопия мен биопсия: диагнозды тек осылар растайды","Хирургиялық алып тастау; таралса, қосымша емді онколог шешеді"],see:"ABCDE белгісінің кез келгені болса, 2 апта ішінде дерматологқа барыңыз."},
+ru:{n:"Меланома",cat:"Злокачественная опухоль",def:"Рак кожи из пигментных клеток. При раннем выявлении хорошо лечится; при позднем может распространиться на внутренние органы.",s:["Признаки ABCDE: асимметрия, неровный край, несколько цветов, больше 6 мм, изменения","Новая родинка или непохожая на остальные","Кровоточивость, корочки"],doc:["Дерматоскопия и биопсия: только они подтверждают диагноз","Хирургическое удаление; при распространении дополнительное лечение назначает онколог"],see:"При любом признаке ABCDE обратитесь к дерматологу в течение 2 недель."},
+en:{n:"Melanoma",cat:"Malignant tumour",def:"Skin cancer arising from pigment cells. Treats well when caught early; caught late, it can spread to internal organs.",s:["ABCDE signs: asymmetry, ragged border, several colours, over 6 mm, evolving","A new mole, or one unlike the others","Bleeding or crusting"],doc:["Dermoscopy and biopsy: only these confirm the diagnosis","Surgical removal; if it has spread, an oncologist decides further treatment"],see:"Any ABCDE sign: see a dermatologist within 2 weeks."}},
+{id:"syp",tags:["sore"],c:1,kk:{n:"Мерез (сифилис)",cat:"Жыныстық жолмен берілетін инфекция",def:"Treponema pallidum бактериясы тудыратын жүйелі инфекция. Ерте емделсе, толық жазылады; емделмесе, жүрек пен жүйке жүйесін зақымдайды.",s:["Бірінші кезең: ауырмайтын, шеті тегіс тығыз жара (шанкр)","Екінші кезең: алақан мен табандағы қызғылт-қоңыр бөртпе","Лимфа түйіндерінің ауырмай ұлғаюы"],doc:["Диагноз қан анализі арқылы қойылады","Антибиотикпен ем, тек дәрігер тағайындайды; серіктесті де тексеру керек"],see:"Жыныс аймағында жара не алақанда бөртпе болса, дәрігерге не жыныстық денсаулық орталығына барыңыз."},
+ru:{n:"Сифилис",cat:"Инфекция, передающаяся половым путём",def:"Системная инфекция, вызываемая бактерией Treponema pallidum. При раннем лечении излечивается полностью; без лечения поражает сердце и нервную систему.",s:["Первичный период: безболезненная плотная язва с ровными краями (шанкр)","Вторичный период: красно-коричневая сыпь на ладонях и подошвах","Безболезненное увеличение лимфоузлов"],doc:["Диагноз ставится по анализу крови","Лечение антибиотиками только по назначению врача; партнёра тоже нужно обследовать"],see:"При язве в области гениталий или сыпи на ладонях обратитесь к врачу или в центр сексуального здоровья."},
+en:{n:"Syphilis",cat:"Sexually transmitted infection",def:"A systemic infection caused by Treponema pallidum. Fully curable when treated early; untreated, it damages the heart and nervous system.",s:["Primary stage: a painless firm sore with clean edges (chancre)","Secondary stage: reddish-brown rash on palms and soles","Painless swollen lymph nodes"],doc:["Diagnosed with a blood test","Antibiotics prescribed by a doctor; partners need testing too"],see:"A genital sore or a rash on the palms: see a doctor or a sexual health clinic."}}
+];
+
+const SKIN=c=>`<g clip-path="url(#${c})"><rect width="200" height="96" fill="url(#skG)"/><rect width="200" height="96" fill="url(#skL)"/><rect width="200" height="96" filter="url(#lines)" opacity=".18"/><rect width="200" height="96" filter="url(#pores)" opacity=".6"/>`;
+const HAIR=(x,y)=>`<path d="M${x} ${y}c6-9 13-13 22-15" stroke="#3b241a" stroke-width=".7" fill="none" opacity=".55" stroke-linecap="round"/><path d="M${x+6} ${y+14}c5-6 11-9 19-10" stroke="#3b241a" stroke-width=".6" fill="none" opacity=".45" stroke-linecap="round"/>`;
+const MOLE=(cx,cy,r,g='mN',f='soft')=>`<g filter="url(#${f})"><ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.94}" fill="url(#${g})"/></g><ellipse cx="${cx}" cy="${cy}" rx="${r*.8}" ry="${r*.75}" fill="#000" filter="url(#net)" opacity=".35"/><ellipse cx="${cx-r*.3}" cy="${cy-r*.35}" rx="${r*.28}" ry="${r*.16}" fill="#fff" opacity=".12"/>`;
+const PAIR=(l,r)=>`${SKIN('pL')}${HAIR(8,78)}${l}</g>${SKIN('pR')}${HAIR(112,20)}${r}</g>`;
+const AB=[
+{k:"a",kk:["Асимметрия","Екі жартысы бірдей емес"],ru:["Асимметрия","Половинки разные"],en:["Asymmetry","Halves don't match"],
+ svg:PAIR(MOLE(48,48,13),`<g filter="url(#org)"><path d="M131 34c8-9 22-11 31-5 6 4 4 11-1 15-4 3-3 8 2 12 4 4 1 10-6 11-9 2-14-4-19-8-8-5-14-15-7-25z" fill="url(#mN)"/><ellipse cx="139" cy="44" rx="7" ry="6" fill="#3e2016" opacity=".6"/></g><path d="M134 36c7-7 18-8 24-4 4 3 2 8-2 11-3 3-2 7 1 10 2 4-1 7-6 8-7 1-11-3-15-6-6-4-9-12-2-19z" fill="#000" filter="url(#net)" opacity=".3"/>`)},
+{k:"b",kk:["Шеті","Бұжыр, анық емес"],ru:["Край","Рваный, нечёткий"],en:["Border","Ragged, blurred"],
+ svg:PAIR(MOLE(48,48,13),`<g filter="url(#rough)"><circle cx="151" cy="48" r="17" fill="url(#mN)"/></g><g filter="url(#blob)"><circle cx="138" cy="40" r="5" fill="#7a4a33" opacity=".55"/><circle cx="165" cy="58" r="6" fill="#7a4a33" opacity=".5"/></g><circle cx="151" cy="48" r="11" fill="#000" filter="url(#net)" opacity=".3"/>`)},
+{k:"c",kk:["Түсі","Бірнеше түс"],ru:["Цвет","Несколько цветов"],en:["Colour","Several colours"],
+ svg:PAIR(MOLE(48,48,13),`<g filter="url(#org)"><ellipse cx="151" cy="48" rx="19" ry="17" fill="#8a5a42"/></g><g filter="url(#blob2)"><ellipse cx="144" cy="45" rx="9" ry="8" fill="#22120c"/><ellipse cx="159" cy="53" rx="6" ry="5" fill="#9a4a3e" opacity=".75"/><ellipse cx="157" cy="40" rx="5" ry="4" fill="#5b6478" opacity=".6"/><ellipse cx="148" cy="58" rx="5" ry="3" fill="#cfb3a6" opacity=".75"/></g><ellipse cx="151" cy="48" rx="14" ry="12" fill="#000" filter="url(#net)" opacity=".25"/>`)},
+{k:"d",kk:["Диаметр","6 мм-ден үлкен"],ru:["Диаметр","Больше 6 мм"],en:["Diameter","Over 6 mm"],
+ svg:PAIR(MOLE(48,44,7)+`<g stroke="#2b1a14" stroke-width=".8" opacity=".75"><path d="M33 72h30"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${33+i*5} ${i%5?70:68}v4"/>`).join('')}</g>`,MOLE(151,42,21,'mD','org')+`<g stroke="#2b1a14" stroke-width=".8" opacity=".75"><path d="M121 78h60"/>${[...Array(13)].map((_,i)=>`<path d="M${121+i*5} ${i%5?76:74}v4"/>`).join('')}</g>`)},
+{k:"e",kk:["Өзгеріс","Көлемі не түсі өзгеруде"],ru:["Эволюция","Меняется со временем"],en:["Evolving","Changes over time"],
+ svg:PAIR(MOLE(48,48,11),MOLE(128,48,8)+`<path d="M139 48h9m-3.5-3.5 3.5 3.5-3.5 3.5" stroke="#2b1a14" stroke-width="1.4" fill="none" opacity=".7"/>`+`<g filter="url(#org)"><ellipse cx="170" cy="48" rx="15" ry="14" fill="url(#mD)"/></g><ellipse cx="170" cy="48" rx="11" ry="10" fill="#000" filter="url(#net)" opacity=".3"/>`)}
+];
+
+const HAM={akiec:{d:1,kk:"Актиникалық кератоз / Боуэн ауруы (обыр алды)",ru:"Актинический кератоз / болезнь Боуэна (предрак)",en:"Actinic keratosis / Bowen's disease (pre-cancer)"},
+bcc:{d:1,kk:"Базалды жасушалы карцинома (тері обыры)",ru:"Базальноклеточная карцинома (рак кожи)",en:"Basal cell carcinoma (skin cancer)"},
+bkl:{d:0,kk:"Қатерсіз кератоз тәрізді түзіліс",ru:"Доброкачественное кератозоподобное образование",en:"Benign keratosis-like lesion"},
+df:{d:0,kk:"Дерматофиброма (қатерсіз)",ru:"Дерматофиброма (доброкачественная)",en:"Dermatofibroma (benign)"},
+mel:{d:1,kk:"Меланома",ru:"Меланома",en:"Melanoma"},
+nv:{d:0,kk:"Меланоцитарлы невус (кәдімгі мең)",ru:"Меланоцитарный невус (обычная родинка)",en:"Melanocytic nevus (common mole)"},
+vasc:{d:0,kk:"Қан тамырлық түзіліс",ru:"Сосудистое образование",en:"Vascular lesion"}};
+let M=null,LBL=Object.keys(HAM),IN=224,TEMP=1,TTA=false,UNC=0.5,MALT=0.3,MET=null,aiState='none';
+let modelP=null;
+function loadModel(){modelP=loadModel0();return modelP}
+async function loadModel0(){
+  try{
+    const r=await fetch('model/model.json');if(!r.ok)throw new Error('no model');
+    try{const c=await fetch('model/labels.json');if(c.ok){const j=await c.json();if(Array.isArray(j.labels))LBL=j.labels.map(String);if(j.input_size)IN=+j.input_size;if(+j.temperature>0)TEMP=+j.temperature;TTA=!!j.tta;if(+j.uncertain_below>0)UNC=+j.uncertain_below;if(+j.malignant_threshold>0)MALT=+j.malignant_threshold}}catch(e){}
+    try{const q=await fetch('model/metrics.json');if(q.ok)MET=await q.json()}catch(e){}
+    aiState='loading';result();
+    if(!window.tf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+    M=await tf.loadGraphModel('model/model.json');aiState='ready';
+    result();
+  }catch(e){aiState='off';result()}
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function quality(im){
+  const W=256,sc=W/Math.max(im.naturalWidth,im.naturalHeight),w=Math.max(8,Math.round(im.naturalWidth*sc)),h=Math.max(8,Math.round(im.naturalHeight*sc));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);
+  const d=x.getImageData(0,0,w,h).data,g=new Float32Array(w*h);let sum=0;
+  for(let i=0;i<w*h;i++){const v=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];g[i]=v;sum+=v}
+  let a=0,b=0,n=0;for(let y=1;y<h-1;y++)for(let X=1;X<w-1;X++){const i=y*w+X,l=4*g[i]-g[i-1]-g[i+1]-g[i-w]-g[i+w];a+=l;b+=l*l;n++}
+  return{mean:sum/(w*h),sharp:n?b/n-(a/n)**2:0,small:Math.min(im.naturalWidth,im.naturalHeight)<300};
+}
+let runId=0;
+async function analyze(im,f){
+  const id=++runId;S.log=[];S.ai=null;S.busy=true;
+  const tf_=(k,o={})=>Object.entries(o).reduce((x,[a,v])=>x.split('{'+a+'}').join(v),t(k));
+  const step=async(txt,st='ok',ms=380)=>{if(id!==runId)throw 0;S.log.push({txt,st});result();await sleep(ms);if(id!==runId)throw 0;return S.log.length-1};
+  const set=(i,txt,st)=>{S.log[i]={txt,st};result()};
+  const rules=async()=>{const ri=await step(t('lg_rules'),'run',650);const r=triage();set(ri,r?tf_('lg_rules_ok',{k:r.R.length}):t('lg_rules_none'),'ok');await sleep(350);if(id!==runId)throw 0};
+  try{
+    await step(tf_('lg_load',{w:im.naturalWidth,h:im.naturalHeight,kb:Math.round((f&&f.size||0)/1024)}));
+    const qi=await step(t('lg_q'),'run',500);const q=quality(im);const bad=[];
+    if(q.small)bad.push(t('lg_small'));if(q.mean<60)bad.push(t('lg_dark'));if(q.mean>215)bad.push(t('lg_bright'));if(q.sharp<30)bad.push(t('lg_blur'));
+    S.qbad=bad.length>0;
+    if(bad.length){set(qi,bad.join(' '),'warn')}else set(qi,t('lg_qok'),'ok');
+    await sleep(300);
+    if(aiState==='loading'||aiState==='none'){const wi=await step(t('lg_wait'),'run',0);try{await modelP}catch(e){}set(wi,M?t('lg_ready'):t('lg_nomodel'),M?'ok':'info')}
+    else if(!M)await step(t('lg_nomodel'),'info');
+    if(!M){await rules();S.busy=false;result();return}
+    await step(tf_('lg_prep',{n:IN}));
+    const ri=await step(TTA?t('lg_tta'):t('lg_one'),'run',50);
+    const pt=tf.tidy(()=>{const x=tf.image.resizeBilinear(tf.browser.fromPixels(im),[IN,IN]).toFloat();
+      const b=TTA?tf.stack([x,tf.reverse(x,1),tf.reverse(x,0),tf.reverse(x,[0,1])]):x.expandDims(0);
+      return M.predict(b).mean(0)});
+    const raw=await pt.data();pt.dispose();
+    set(ri,TTA?t('lg_tta_ok'):t('lg_one'),'ok');await sleep(350);
+    let p=Array.from(raw);
+    if(TEMP!==1){const z=p.map(v=>Math.log(Math.max(v,1e-8))/TEMP),mx=Math.max(...z),e=z.map(v=>Math.exp(v-mx)),s2=e.reduce((a,b)=>a+b,0);p=e.map(v=>v/s2);await step(tf_('lg_cal',{t:TEMP.toFixed(2)}))}
+    const ai=LBL.map((k,i)=>({k,p:p[i]||0})).sort((a,b)=>b.p-a.p);const nm=k=>HAM[k]?HAM[k][lang]:k,pc=v=>Math.round(v*100);
+    await step(tf_('lg_top',{n:nm(ai[0].k),p:pc(ai[0].p),n2:nm(ai[1].k),p2:pc(ai[1].p)}));
+    if(ai[0].p<UNC)await step(tf_('lg_unc',{p:pc(UNC)}),'warn');
+    const m=ai.filter(a=>HAM[a.k]&&HAM[a.k].d).reduce((x,a)=>x+a.p,0);
+    await step(tf_('lg_mal',{m:pc(m),t:pc(MALT)}),m>=MALT?'warn':'ok');
+    S.ai=ai;
+    await step(m>=MALT?t('lg_up'):t('lg_keep'),m>=MALT?'warn':'ok',380);
+    await rules();
+  }catch(e){if(id!==runId)return;S.log.push({txt:t('lg_err'),st:'err'})}
+  if(id===runId){S.busy=false;result()}
+}
+function metLine(){
+  const pc=v=>Math.round(+v*100);
+  try{const ci=MET.ci95_bootstrap_by_lesion.malignant_sensitivity;if(!isFinite(+MET.malignant_sensitivity))return '';
+    return `<p class="disc" style="margin:6px 0 0">${esc(t('ai_test').replace('{s}',pc(MET.malignant_sensitivity)).replace('{a}',pc(ci[0])).replace('{b}',pc(ci[1])).replace('{sp}',pc(MET.malignant_specificity)))}</p>`}catch(e){return ''}
+}
+function logBlock(){
+  if(!S.full||!S.log||!S.log.length)return '';
+  const ic={ok:'✓',warn:'!',info:'i',err:'×',run:''};
+  const r=!S.busy&&triage();
+  return `<div class="rsec"><h4>${esc(t('lg_t'))}</h4><ol class="alog">${S.log.map(l=>`<li class="${l.st}"><span class="lic">${ic[l.st]}</span><span>${esc(l.txt)}</span></li>`).join('')}${r?`<li class="fin"><span class="lic" style="background:${LV[r.lvl]}">${r.lvl}</span><span>${esc(t('lg_final').replace('{n}',r.lvl).replace('{t}',t('lvt')[r.lvl]))}</span></li>`:''}</ol></div>`;
+}
+function aiBlock(){
+  const lg=logBlock();
+  if(!S.ai||S.busy||!S.full)return lg;
+  return lg+`<div class="rsec"><h4>${esc(t('ai_t'))}</h4><div class="aileg"><span><i style="background:var(--l4)"></i>${esc(t('ai_m'))}</span><span><i style="background:var(--l2)"></i>${esc(t('ai_b'))}</span></div>${S.ai.map(a=>{const h=HAM[a.k];const pc=Math.round(a.p*100);return `<div class="aib"><div class="ail"><span>${esc(h?h[lang]:a.k)}</span><b>${pc}%</b></div><div class="aibar"><i style="width:${pc}%;background:${h&&h.d?'var(--l4)':'var(--l2)'}"></i></div></div>`}).join('')}${S.ai[0].p<UNC?`<p class="aiunc">${esc(t('ai_unc').replace('{p}',Math.round(UNC*100)))}</p>`:''}<p class="disc" style="margin:8px 0 0">${esc(t('ai_hint'))} ${esc(t('ai_note'))}</p>${metLine()}</div>`;
+}
+/* ---------- state ---------- */
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let lang=st.get('ss2_lang','kk'); if(!T[lang])lang='kk';
+const SETS=['rf','look','ab','loc','dur','more','age'];
+const S={log:[],busy:false,ai:null,full:null,img:null,note:'',lib:'imp',abc:new Set(st.get('ss2_abc',[]))};
+const draft=st.get('ss2_draft',{});
+SETS.forEach(k=>S[k]=new Set(Array.isArray(draft[k])?draft[k]:[]));
+S.note=typeof draft.note==='string'?draft.note:'';S.name=typeof draft.name==='string'?draft.name:'';S.phone=typeof draft.phone==='string'?draft.phone:'';
+let J=st.get('ss2_journal',[]); if(!Array.isArray(J))J=[];
+let clearAsk=false;
+const t=k=>T[lang][k];
+const lab=o=>o[lang];
+const LV=['','var(--l1)','var(--l2)','var(--l3)','var(--l4)','var(--l5)'];
+const saveDraft=()=>{const d={note:S.note,name:S.name,phone:S.phone};SETS.forEach(k=>d[k]=[...S[k]]);st.set('ss2_draft',d)};
+
+/* ---------- triage ---------- */
+function triage(){
+  const h=(s,k)=>S[s].has(k);
+  const n=SETS.reduce((a,k)=>a+(k==='age'?0:S[k].size),0)+(S.ai?1:0);
+  if(!n)return null;
+  const R=[];const add=(l,txt)=>R.push({l,txt});
+  O.rf.forEach(f=>{if(h('rf',f.k))add(f.l,lab(f))});
+  const mole=h('look','mole');
+  if(mole&&S.ab.size)add(3,t('r_abcde'));else if(mole)add(1,t('r_mole_ok'));
+  if(h('look','sore'))add(3,t('r_sore'));
+  if(h('loc','genital')&&['sore','blisters','rash','pimples','crust'].some(k=>h('look',k)))add(3,t('r_genital'));
+  if(h('look','blisters')&&h('more','pain')&&h('dur','d2'))add(4,t('r_bp'));
+  if(h('more','spread')&&h('more','pain'))add(3,t('r_sp'));
+  if(h('look','crust'))add(2,t('r_crust'));
+  if(h('look','wheals')&&(h('more','recur')||h('dur','w6')||h('dur','long')))add(2,t('r_wl'));
+  if(h('dur','long'))add(2,t('r_long'));else if(h('dur','w6'))add(2,t('r_mid'));
+  const kid=['rash','blisters','crust','wheals'].some(k=>h('look',k));
+  if(h('age','infant')&&kid)add(4,t('r_infant'));else if(h('age','child')&&kid)add(2,t('r_child'));
+  if(h('more','others'))add(2,t('r_contag'));
+  if(S.ai){const m=S.ai.filter(a=>HAM[a.k]&&HAM[a.k].d).reduce((x,a)=>x+a.p,0);if(m>=MALT)add(3,t('r_ai'))}
+  if(!R.length)add(1,t('r_base'));
+  R.sort((a,b)=>b.l-a.l);
+  return{lvl:R[0].l,R};
+}
+function topics(){
+  return DB.map(d=>{let m=d.tags.filter(k=>S.look.has(k));
+    if(d.id==='mel'&&!S.ab.size)m=[];
+    if(d.id==='syp'&&!m.length&&S.loc.has('genital')&&S.look.has('rash'))m=['rash'];
+    if(d.id==='hsv'&&!m.length)m=[];
+    return{d,m}}).filter(x=>x.m.length).sort((a,b)=>b.m.length-a.m.length).slice(0,3);
+}
+
+/* ---------- render ---------- */
+const ICON={"mole": "<circle cx=\"11\" cy=\"11\" r=\"5\" fill=\"currentColor\"/><circle cx=\"9.3\" cy=\"9.3\" r=\"1.3\" fill=\"var(--sur)\" opacity=\".5\"/>", "rash": "<circle cx=\"6\" cy=\"7\" r=\"2\" fill=\"currentColor\"/><circle cx=\"13\" cy=\"5.5\" r=\"1.6\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"12\" r=\"2.2\" fill=\"currentColor\"/><circle cx=\"8\" cy=\"14\" r=\"1.8\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"17.5\" r=\"1.4\" fill=\"currentColor\"/>", "wheals": "<path d=\"M2 16c2-6 5-8 8-8s5 3 6 5 3 3 4 3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M2 18.5h18\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>", "blisters": "<circle cx=\"7\" cy=\"12\" r=\"3.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/><circle cx=\"14.5\" cy=\"9\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/><circle cx=\"15\" cy=\"16\" r=\"2.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/>", "crust": "<path d=\"M4 9l4-4 5 1 5 4-1 6-5 3-6-2z\" fill=\"currentColor\" opacity=\".85\"/><path d=\"M8 10l3 2M12 9l1 4\" stroke=\"var(--sur)\" stroke-width=\"1.3\"/>", "scaly": "<rect x=\"3\" y=\"6\" width=\"16\" height=\"10\" rx=\"4\" fill=\"currentColor\" opacity=\".25\"/><path d=\"M6 9.5h5M8 12.5h7M11 9.5h4\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>", "ring": "<circle cx=\"11\" cy=\"11\" r=\"7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-dasharray=\"3 1.6\"/>", "pimples": "<circle cx=\"7\" cy=\"8\" r=\"2.6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"7\" cy=\"8\" r=\".9\" fill=\"currentColor\"/><circle cx=\"15\" cy=\"13\" r=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"15\" cy=\"13\" r=\"1\" fill=\"currentColor\"/><circle cx=\"7\" cy=\"16\" r=\"1.3\" fill=\"currentColor\"/>", "white": "<path d=\"M5 7c3-4 9-3 12 0s2 9-3 10-10 1-11-3 0-5 2-7z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-dasharray=\"2.5 2\"/>", "sore": "<ellipse cx=\"11\" cy=\"11\" rx=\"8\" ry=\"6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\"/><ellipse cx=\"11\" cy=\"11\" rx=\"3.8\" ry=\"2.6\" fill=\"currentColor\"/>", "dry": "<path d=\"M3 6l5 3-2 4 5 2M11 15l4-5 4 1M15 10l-1-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"};
+function chips(){
+  document.querySelectorAll('[data-set]').forEach(box=>{
+    const set=box.dataset.set,one=!!box.dataset.one;
+    box.className='opts '+(one?'seg':(set==='rf'||set==='ab')?'list':'grid');
+    box.setAttribute('role','group');
+    box.innerHTML=O[set].map(o=>`<button type="button" class="chip" data-k="${o.k}" aria-pressed="${S[set].has(o.k)}">${one?'':'<span class="box" aria-hidden="true"></span>'}${ICON[o.k]&&set==='look'?`<svg class="ico" viewBox="0 0 22 22" aria-hidden="true">${ICON[o.k]}</svg>`:''}<span>${esc(lab(o))}</span></button>`).join('');
+  });
+  $('moleSub').classList.toggle('on',S.look.has('mole'));
+}
+function gaugeInit(){
+  const cx=120,cy=118,r=92,P=d=>[(cx+r*Math.cos(d*Math.PI/180)).toFixed(1),(cy-r*Math.sin(d*Math.PI/180)).toFixed(1)];
+  let seg='';for(let i=1;i<=5;i++){const[x0,y0]=P(180-(i-1)*36-1.2),[x1,y1]=P(180-i*36+1.2),[xm,ym]=P(180-(i-.5)*36);seg+=`<path class="gs" id="gs${i}" d="M${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}" style="stroke:${LV[i]}"/><text class="gn" id="gn${i}" x="${xm}" y="${(+ym+4).toFixed(1)}" text-anchor="middle">${i}</text>`}
+  return `<div id="gauge"><svg viewBox="0 0 240 150" aria-hidden="true">${seg}<g id="needle" style="transform:rotate(-180deg);opacity:.35"><path d="M${cx} ${cy-6}L${cx+80} ${cy}L${cx} ${cy+6}Z" fill="var(--ink)"/></g><circle cx="${cx}" cy="${cy}" r="11" fill="var(--ink)"/><circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--sur)"/></svg><p class="gq">${esc(t('g_q'))}</p><ol class="glg">${[5,4,3,2,1].map(i=>`<li id="gl${i}"><b style="background:${LV[i]}">${i}</b><span>${esc(t('lvs')[i])}</span></li>`).join('')}</ol></div>`;
+}
+function result(){
+  const busy=!!(S.busy&&S.full);const r=busy?null:triage();const el=$('res');const mb=$('mbar');
+  if(busy){mb.hidden=false;mb.style.background='var(--hero)';mb.innerHTML=`<span>${esc(t('lg_busy'))}</span><span aria-hidden="true">↑</span>`}else if(r){mb.hidden=false;mb.style.background=LV[r.lvl];mb.innerHTML=`<span>${esc(t('lvt')[r.lvl])}</span><span aria-hidden="true">↑</span>`;mb.setAttribute('aria-label',t('mbar'))}else mb.hidden=true;
+  if(!el.dataset.lang||el.dataset.lang!==lang){el.innerHTML=`<div class="card"><div class="rlbl">${esc(t('res_lbl'))}</div>${gaugeInit()}<div id="resBody"></div></div>`;el.dataset.lang=lang;void el.offsetWidth}
+  for(let i=1;i<=5;i++){const on=!!r&&i===r.lvl;$('gs'+i).classList.toggle('on',on);$('gn'+i).classList.toggle('on',on);$('gl'+i).classList.toggle('on',on)}
+  const nd=$('needle');nd.style.transform=`rotate(${r?-(180-(r.lvl-.5)*36):-180}deg)`;nd.style.opacity=r?1:.35;$('gauge').classList.toggle('scan',busy);
+  
+  const body=$('resBody');
+  if(busy){const pct=Math.min(95,Math.round(S.log.length/(M?10:5)*100));body.innerHTML=`<div class="ld" role="status"><div class="ldh"><span class="lsp" aria-hidden="true"></span><b>${esc(t('lg_busy'))}</b><span class="ldp">${pct}%</span></div><div class="ldbar"><i style="width:${pct}%"></i></div></div>${logBlock()}`;return}
+  if(!r){body.innerHTML=`${aiBlock()}<div class="empty">${esc(t('res_empty'))}</div>`;return}
+  const tp=topics();
+  body.innerHTML=`<p class="verdict" style="color:${LV[r.lvl]}">${esc(t('lvt')[r.lvl])}</p>${r.lvl===5?`<a class="sos" href="tel:103">${esc(t('sos'))}</a>`:''}
+   ${aiBlock()}
+   <div class="rsec"><h4>${esc(t('res_do'))}</h4><ul>${t('lvd')[r.lvl].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="rsec"><h4>${esc(t('res_why'))}</h4><ul class="why">${r.R.map(x=>`<li><span class="tag" style="background:${LV[x.l]}">${x.l}</span>${esc(x.txt)}</li>`).join('')}</ul></div>
+   ${tp.length?`<div class="rsec"><h4>${esc(t('res_topics'))}</h4><p class="disc" style="margin:0 0 8px">${esc(t('res_topics_hint'))}</p>${tp.map(x=>`<button class="topic" data-lib="${x.d.id}"><b>${esc(x.d[lang].n)}</b><small>${esc(t('match'))} ${esc(x.m.map(k=>lab(O.look.find(o=>o.k===k))).join(', '))}</small></button>`).join('')}</div>`:''}
+   <div class="save"><button class="btn pri" id="saveBtn">${esc(t('res_save'))}</button></div>
+   <p class="disc">${esc(t('res_disc'))}</p>`;
+}
+function photo(){
+  const box=$('phBox');
+  box.querySelector('img')?.remove();
+  box.querySelector('span').hidden=!!S.img;
+  if(S.img){const im=new Image();im.src=S.img;im.alt='';box.insertBefore(im,box.firstChild)}
+  $('phDel').hidden=!S.img;
+}
+function abcde(){
+  $('abGrid').innerHTML=AB.map(a=>{const on=S.abc.has(a.k);const L=a[lang];return`<button class="ab" data-ab="${a.k}" aria-pressed="${on}">
+   <div style="display:flex;gap:10px;align-items:baseline;min-height:4.9em"><span class="L">${a.k.toUpperCase()}</span><span class="t"><b>${esc(L[0])}</b><br>${esc(L[1])}</span></div>
+   <svg viewBox="0 0 200 96" aria-hidden="true">${a.svg}</svg>
+   <span class="cap"><span>${esc(t('ab_usual'))}</span><span>${esc(t('ab_check'))}</span></span>
+   <span class="st">${esc(on?t('ab_on'):t('ab_off'))}</span></button>`}).join('');
+  const any=S.abc.size>0;
+  $('abRes').innerHTML=`<span class="dot" style="background:${any?'var(--l3)':'var(--l1)'}"></span><span>${esc(any?t('ab_r1'):t('ab_r0'))}</span>`;
+  $('abHow').innerHTML=t('ab_how').map(x=>`<li>${esc(x)}</li>`).join('');
+}
+function library(){
+  $('lList').innerHTML=DB.map(d=>`<button data-lib="${d.id}" aria-current="${d.id===S.lib}">${esc(d[lang].n)}<small>${esc(d[lang].cat)}</small></button>`).join('');
+  const d=DB.find(x=>x.id===S.lib)||DB[0];const v=d[lang];
+  $('lCard').innerHTML=`<h2>${esc(v.n)}</h2><div class="pills"><span class="pill">${esc(v.cat)}</span><span class="pill${d.c?' c':''}">${esc(d.c?t('lib_c'):t('lib_nc'))}</span></div>
+   <div class="lsec"><h3>${esc(t('lib_def'))}</h3><p>${esc(v.def)}</p></div>
+   <div class="lsec"><h3>${esc(t('lib_signs'))}</h3><ul>${v.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="lsec"><h3>${esc(t('lib_doc'))}</h3><ul>${v.doc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   <div class="lsec see"><h3>${esc(t('lib_see'))}</h3><p>${esc(v.see)}</p></div>`;
+}
+const loc={kk:'kk-KZ',ru:'ru-RU',en:'en-GB'};
+const names=(set,ks)=>(ks||[]).map(k=>{const o=O[set].find(x=>x.k===k);return o?lab(o):''}).filter(Boolean);
+function journal(){
+  $('jClearBox').innerHTML=J.length?(clearAsk?`<span style="font-weight:600">${esc(t('jour_q'))}</span> <button class="btn dan" id="jYes">${esc(t('yes'))}</button> <button class="btn" id="jNo">${esc(t('no'))}</button>`:`<button class="btn dan" id="jClear">${esc(t('jour_clear'))}</button>`):'';
+  $('jCopy').hidden=!J.length;
+  $('jList').innerHTML=J.length?J.map(e=>`<div class="jent"><div class="im">${e.img?`<img src="${esc(e.img)}" alt="">`:esc(t('nophoto'))}</div>
+   <div>${e.name||e.phone?`<div style="font-weight:700">${esc([e.name,e.phone].filter(Boolean).join(' · '))}</div>`:''}<time>${esc(new Date(e.t).toLocaleString(loc[lang]))}</time>
+   <div class="v" style="color:${LV[e.lvl]||'inherit'}">${esc(t('lvt')[e.lvl]||'')}</div>
+   <div class="s">${esc([...names('rf',e.rf),...names('look',e.look),...names('ab',e.ab),...names('loc',e.loc),...names('dur',e.dur),...names('more',e.more)].join(' · '))}</div>
+   ${e.ai?`<div class="s">${esc(t('ai_t'))}: ${esc(e.ai.map(a=>(HAM[a[0]]?HAM[a[0]][lang]:a[0])+' '+a[1]+'%').join(' · '))}</div>`:''}
+   ${e.note?`<div class="n">${esc(e.note)}</div>`:''}</div>
+   <button class="btn" data-jdel="${esc(e.id)}">${esc(t('del'))}</button></div>`).join(''):`<div class="card empty">${esc(t('jour_empty'))}</div>`;
+}
+function legacy(){
+  let n=0;try{const v=JSON.parse(localStorage.getItem('ss_en')||'[]');n=Array.isArray(v)?v.length:0}catch(e){}
+  $('legacy').classList.toggle('on',n>0);
+  $('legacyTxt').textContent=t('legacy').replace('{n}',n);
+}
+function texts(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent=t(el.dataset.i)});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('note').value=S.note;$('fName').value=S.name;$('fPhone').value=S.phone;
+  $('about').innerHTML=t('about');
+}
+function all(){texts();chips();result();photo();abcde();library();journal();legacy()}
+
+/* ---------- routing ---------- */
+const VIEWS=['check','abcde','library','journal','about'];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'check';
+  VIEWS.forEach(x=>$('v-'+x).classList.toggle('on',x===v));document.body.dataset.v=v;
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+}
+window.addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const lb=e.target.closest('[data-lang]');
+  if(lb){lang=lb.dataset.lang;st.set('ss2_lang',lang);all();return}
+  const c=e.target.closest('.chip');
+  if(c){const box=c.closest('[data-set]');const set=box.dataset.set;const k=c.dataset.k;
+    if(box.dataset.one){const was=S[set].has(k);S[set].clear();if(!was)S[set].add(k)}
+    else S[set].has(k)?S[set].delete(k):S[set].add(k);
+    if(set==='look'&&!S.look.has('mole'))S.ab.clear();
+    saveDraft();chips();result();return}
+  const tl=e.target.closest('[data-lib]');
+  if(tl){S.lib=tl.dataset.lib;library();if(location.hash!=='#library')location.hash='library';return}
+  const ab=e.target.closest('[data-ab]');
+  if(ab){const k=ab.dataset.ab;S.abc.has(k)?S.abc.delete(k):S.abc.add(k);st.set('ss2_abc',[...S.abc]);abcde();return}
+  const jd=e.target.closest('[data-jdel]');
+  if(jd){J=J.filter(x=>x.id!==jd.dataset.jdel);st.set('ss2_journal',J);journal();return}
+  const id=e.target.closest('button')?.id;
+  if(id==='saveBtn'){const r=triage();if(!r)return;
+    if(!phOk(S.phone)){$('phErr').hidden=false;$('fPhone').setAttribute('aria-invalid','true');$('fPhone').focus();toast(t('ph_err'));return}
+    const en={id:Date.now().toString(36),t:Date.now(),lvl:r.lvl,note:S.note,name:S.name.trim(),phone:S.phone.trim(),img:S.img,ai:S.ai?S.ai.slice(0,3).map(a=>[a.k,Math.round(a.p*100)]):null};SETS.forEach(k=>en[k]=[...S[k]]);
+    J.unshift(en);
+    if(!st.set('ss2_journal',J)){J.shift();toast(t('res_full'));return}
+    toast(t('res_saved'));journal();return}
+  if(id==='mbar'){$('res').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(id==='reset'){runId++;SETS.forEach(k=>S[k].clear());S.note='';S.img=null;S.full=null;S.ai=null;S.log=[];S.busy=false;$('note').value='';saveDraft();chips();result();photo();return}
+  if(id==='phDel'){runId++;S.img=null;S.full=null;S.ai=null;S.log=[];S.busy=false;result();photo();return}
+  if(id==='jClear'){clearAsk=true;journal();return}
+  if(id==='jNo'){clearAsk=false;journal();return}
+  if(id==='jYes'){J=[];st.set('ss2_journal',J);clearAsk=false;$('jCsv').hidden=true;journal();return}
+  if(id==='legacyDel'){st.del('ss_en');legacy();return}
+  if(id==='jCopy'){
+    const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+    const rows=[t('csv'),...J.map(e=>[e.name||'',e.phone||'',new Date(e.t).toLocaleString(loc[lang]),t('lvt')[e.lvl]||'',[...names('rf',e.rf),...names('look',e.look),...names('ab',e.ab),...names('more',e.more)].join('; '),names('loc',e.loc).join('; '),names('dur',e.dur).join(''),e.note||''])];
+    const csv=rows.map(r=>r.map(q).join(',')).join('\n');
+    const ta=$('jCsv');
+    const fallback=()=>{ta.value=csv;ta.hidden=false;ta.focus();ta.select();toast(t('jour_sel'))};
+    try{navigator.clipboard.writeText(csv).then(()=>toast(t('jour_copied')),fallback)}catch(err){fallback()}
+  }
+});
+$('note').addEventListener('input',e=>{S.note=e.target.value;saveDraft()});
+const phOk=v=>{const d=v.replace(/\D/g,'');return !v.trim()||(d.length>=10&&d.length<=12)};
+$('fName').addEventListener('input',e=>{S.name=e.target.value;saveDraft()});
+$('fPhone').addEventListener('input',e=>{S.phone=e.target.value;saveDraft();if(phOk(S.phone)){$('phErr').hidden=true;e.target.removeAttribute('aria-invalid')}});
+$('fPhone').addEventListener('blur',e=>{const ok=phOk(S.phone);$('phErr').hidden=ok;e.target.setAttribute('aria-invalid',!ok)});
+function takeFile(f){
+  if(!f||!/^image\//.test(f.type))return;
+  const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{const m=320,sc=Math.min(1,m/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);S.img=cv.toDataURL('image/jpeg',.75);S.full=im;photo();analyze(im,f)};im.src=fr.result};
+  fr.readAsDataURL(f);
+}
+let camStream=null,camFacing='environment';
+function camStop(){if(camStream){camStream.getTracks().forEach(k=>k.stop());camStream=null}$('camV').srcObject=null;$('cam').hidden=true;document.body.style.overflow=''}
+async function camOpen(){
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){$('camIn').click();return}
+  try{
+    if(camStream)camStream.getTracks().forEach(k=>k.stop());
+    camStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:camFacing},width:{ideal:1920},height:{ideal:1080}}});
+    const v=$('camV');v.srcObject=camStream;v.classList.toggle('mirror',camFacing==='user');
+    $('cam').hidden=false;document.body.style.overflow='hidden';$('camShot').focus();
+    try{const d=await navigator.mediaDevices.enumerateDevices();$('camSw').hidden=d.filter(x=>x.kind==='videoinput').length<2}catch(e){}
+  }catch(e){camStop();toast(t('cam_err'));try{$('camIn').click()}catch(_){}}
+}
+function camShot(){
+  const v=$('camV');if(!v.videoWidth)return;
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  c.toBlob(b=>{camStop();if(b)takeFile(new File([b],'camera.jpg',{type:'image/jpeg'}))},'image/jpeg',.92);
+}
+$('camBtn').addEventListener('click',camOpen);
+$('camX').addEventListener('click',camStop);
+$('camShot').addEventListener('click',camShot);
+$('camSw').addEventListener('click',()=>{camFacing=camFacing==='user'?'environment':'user';camOpen()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cam').hidden)camStop()});
+window.addEventListener('hashchange',camStop);
+document.querySelectorAll('.phIn').forEach(inp=>inp.addEventListener('change',e=>{takeFile(e.target.files&&e.target.files[0]);e.target.value=''}));
+const pb=$('phBox');
+pb.addEventListener('dragover',e=>{e.preventDefault();pb.classList.add('drag')});
+pb.addEventListener('dragleave',()=>pb.classList.remove('drag'));
+pb.addEventListener('drop',e=>{e.preventDefault();pb.classList.remove('drag');takeFile(e.dataTransfer.files&&e.dataTransfer.files[0])});
+
+all();route();loadModel();
+}
+</script>
+</body>
+</html>
