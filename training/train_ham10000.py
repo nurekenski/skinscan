@@ -45,7 +45,7 @@ def parse():
     p.add_argument("--cw-power", type=float, default=0.5,
                    help="класс салмағы = (balanced)^power. 1 = толық теңгеру (бекер дабыл көп), 0.5 = жұмсақ")
     p.add_argument("--mel-boost", type=float, default=1.3, help="меланома класының салмағына қосымша көбейткіш")
-    p.add_argument("--target-sens", type=float, default=0.85,
+    p.add_argument("--target-sens", type=float, default=0.92,
                    help="«қатерлі» белгісінің валидациядағы мақсатты сезімталдығы; шек осыған қарай таңдалады")
     p.add_argument("--weights", default="imagenet", help="'imagenet' немесе 'none' (тек тест үшін)")
     p.add_argument("--seed", type=int, default=42)
