@@ -1,0 +1,107 @@
+name: Train HAM10000 model
+
+# Репозиторий GitHub-қа алғаш жүктелгенде (training/ папкасы бар push) немесе
+# Actions → "Train HAM10000 model" → "Run workflow" арқылы қолмен іске қосылады.
+# Нәтиже: web/model/ ішіне оқытылған модель жазылып, сайт қайта жарияланады.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "training/**"
+      - ".github/workflows/train-model.yml"
+  workflow_dispatch:
+    inputs:
+      epochs_head:
+        description: "1-кезең эпохалары (тек бас қабат)"
+        default: "8"
+      epochs_fine:
+        description: "2-кезең эпохалары (баптау)"
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: train-model
+  cancel-in-progress: true
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check Kaggle secrets
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          if [ -z "$KAGGLE_USERNAME" ] || [ -z "$KAGGLE_KEY" ]; then
+            echo "::error::KAGGLE_USERNAME және KAGGLE_KEY құпиялары қосылмаған. README-дегі 'GitHub-та автоматты оқыту' бөлімін қараңыз."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: training/requirements.txt
+
+      - name: Install
+        run: |
+          pip install -r training/requirements.txt kaggle
+          pip install --no-deps tensorflowjs==4.22.0
+          pip install tensorflow_hub
+
+      - name: Download HAM10000 from Kaggle
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          kaggle datasets download -d kmader/skin-cancer-mnist-ham10000 -p data --unzip
+          ls data | head
+          find data -name "*.jpg" | wc -l
+
+      - name: Train (CPU)
+        working-directory: training
+        run: |
+          python train_ham10000.py --data ../data --out ../out \
+            --epochs-head "${{ github.event.inputs.epochs_head || '8' }}" \
+            --epochs-fine "${{ github.event.inputs.epochs_fine || '4' }}"
+
+      - name: Convert to TensorFlow.js
+        working-directory: training
+        run: python convert_to_tfjs.py ../out ../web/model
+
+      - name: Summary
+        run: |
+          echo "## HAM10000 модель нәтижесі" >> "$GITHUB_STEP_SUMMARY"
+          python - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json
+          m = json.load(open("web/model/metrics.json"))
+          ci = m["ci95_bootstrap_by_lesion"]
+          pc = lambda v: f"{v*100:.1f}%"
+          print(f"- Тест суреттері: {m['test_images']} ({m['test_lesions']} түзіліс)")
+          print(f"- Balanced accuracy: {pc(m['balanced_accuracy'])} (95%: {pc(ci['balanced_accuracy'][0])}–{pc(ci['balanced_accuracy'][1])})")
+          print(f"- Меланома сезімталдығы: {pc(m['melanoma_recall'])}")
+          print(f"- «Қатерлі» белгісі: сезімталдық {pc(m['malignant_sensitivity'])}, ерекшелік {pc(m['malignant_specificity'])}")
+          print(f"- ECE: {m['calibration']['ece_before']:.3f} → {m['calibration']['ece_after']:.3f}")
+          PY
+
+      - name: Upload training outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: ham10000-model
+          path: |
+            web/model
+            out/confusion.csv
+
+      - name: Commit model to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/model
+          git diff --cached --quiet && { echo "Өзгеріс жоқ"; exit 0; }
+          git commit -m "Train HAM10000 model (run ${{ github.run_number }})"
+          git push
