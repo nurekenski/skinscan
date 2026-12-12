@@ -118,6 +118,9 @@ jobs:
           path: |
             web/model
             reports
+            out/model.keras
+            out/metrics.json
+            out/labels.json
             out/confusion.csv
 
       - name: Commit model to repository
@@ -127,4 +130,4 @@ jobs:
           git add web/model reports
           git diff --cached --quiet && { echo "Өзгеріс жоқ"; exit 0; }
           git commit -m "HAM10000 training run ${{ github.run_number }} (model accepted: ${{ steps.cmp.outputs.accept }})"
-          git push
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
