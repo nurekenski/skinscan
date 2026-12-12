@@ -1,0 +1,6 @@
+tensorflow>=2.16,<2.20
+scikit-learn>=1.3
+pandas>=2.0
+numpy
+# TF.js-ке түрлендіру үшін бөлек орнатыңыз:
+#   pip install --no-deps tensorflowjs==4.22.0 && pip install tensorflow_hub
