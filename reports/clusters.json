@@ -25,143 +25,141 @@
   },
   "clustering": {
     "k": 7,
-    "ARI": 0.03517070629122215,
-    "NMI": 0.14635544007809367,
-    "purity": 0.6666666666666666,
+    "ARI": 0.04219675030858739,
+    "NMI": 0.15827635051173375,
+    "purity": 0.6680053547523427,
     "clusters": [
       {
         "cluster": 0,
-        "size": 243,
+        "size": 238,
         "main_class": "nv",
-        "main_share": 0.568,
+        "main_share": 0.605,
         "composition": {
-          "nv": 0.568,
-          "bkl": 0.148,
-          "mel": 0.136,
-          "bcc": 0.07,
-          "vasc": 0.053,
-          "akiec": 0.012,
-          "df": 0.012
+          "nv": 0.605,
+          "mel": 0.269,
+          "bkl": 0.092,
+          "akiec": 0.021,
+          "df": 0.013
         }
       },
       {
         "cluster": 1,
-        "size": 206,
+        "size": 225,
         "main_class": "nv",
-        "main_share": 0.908,
+        "main_share": 0.902,
         "composition": {
-          "nv": 0.908,
-          "bkl": 0.058,
-          "mel": 0.019,
-          "df": 0.01,
-          "vasc": 0.005
+          "nv": 0.902,
+          "bkl": 0.053,
+          "mel": 0.018,
+          "vasc": 0.018,
+          "df": 0.009
         }
       },
       {
         "cluster": 2,
-        "size": 161,
+        "size": 118,
         "main_class": "nv",
-        "main_share": 0.615,
+        "main_share": 0.949,
         "composition": {
-          "nv": 0.615,
-          "mel": 0.224,
-          "bkl": 0.087,
-          "bcc": 0.05,
-          "akiec": 0.025
+          "nv": 0.949,
+          "bkl": 0.034,
+          "akiec": 0.008,
+          "bcc": 0.008
         }
       },
       {
         "cluster": 3,
-        "size": 104,
+        "size": 221,
         "main_class": "nv",
-        "main_share": 0.942,
+        "main_share": 0.982,
         "composition": {
-          "nv": 0.942,
-          "bkl": 0.029,
-          "akiec": 0.01,
-          "bcc": 0.01,
-          "vasc": 0.01
+          "nv": 0.982,
+          "mel": 0.009,
+          "vasc": 0.009
         }
       },
       {
         "cluster": 4,
-        "size": 264,
+        "size": 190,
         "main_class": "nv",
-        "main_share": 0.25,
+        "main_share": 0.489,
         "composition": {
-          "nv": 0.25,
-          "bkl": 0.235,
-          "akiec": 0.193,
-          "mel": 0.167,
-          "bcc": 0.152,
-          "vasc": 0.004
+          "nv": 0.489,
+          "mel": 0.242,
+          "bkl": 0.158,
+          "bcc": 0.053,
+          "vasc": 0.042,
+          "akiec": 0.016
         }
       },
       {
         "cluster": 5,
-        "size": 282,
-        "main_class": "nv",
-        "main_share": 0.642,
+        "size": 268,
+        "main_class": "bkl",
+        "main_share": 0.243,
         "composition": {
-          "nv": 0.642,
-          "mel": 0.241,
-          "bkl": 0.089,
-          "akiec": 0.014,
-          "bcc": 0.007,
-          "df": 0.007
+          "bkl": 0.243,
+          "nv": 0.235,
+          "akiec": 0.198,
+          "mel": 0.172,
+          "bcc": 0.153
         }
       },
       {
         "cluster": 6,
         "size": 234,
         "main_class": "nv",
-        "main_share": 0.97,
+        "main_share": 0.701,
         "composition": {
-          "nv": 0.97,
-          "vasc": 0.021,
-          "mel": 0.009
+          "nv": 0.701,
+          "mel": 0.107,
+          "bkl": 0.081,
+          "bcc": 0.068,
+          "vasc": 0.03,
+          "df": 0.009,
+          "akiec": 0.004
         }
       }
     ],
     "class_concentration": {
-      "akiec": 0.81,
-      "bcc": 0.588,
-      "bkl": 0.408,
+      "akiec": 0.841,
+      "bcc": 0.603,
+      "bkl": 0.428,
       "df": 0.429,
-      "mel": 0.364,
-      "nv": 0.228,
-      "vasc": 0.619
+      "mel": 0.342,
+      "nv": 0.218,
+      "vasc": 0.381
     }
   },
   "top_confusions": [
     {
       "true": "nv",
       "pred": "mel",
-      "count": 83
+      "count": 63
     },
     {
       "true": "mel",
       "pred": "nv",
-      "count": 51
-    },
-    {
-      "true": "bkl",
-      "pred": "mel",
-      "count": 33
+      "count": 50
     },
     {
       "true": "nv",
       "pred": "bkl",
-      "count": 28
+      "count": 31
     },
     {
-      "true": "akiec",
-      "pred": "bkl",
-      "count": 14
+      "true": "bkl",
+      "pred": "mel",
+      "count": 24
     },
     {
       "true": "mel",
       "pred": "bkl",
+      "count": 17
+    },
+    {
+      "true": "bkl",
+      "pred": "akiec",
       "count": 13
     }
   ]

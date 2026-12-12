@@ -1,1 +1,1 @@
-{"labels": ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"], "input_size": 224, "temperature": 1.1000000000000005, "tta": true, "uncertain_below": 0.5, "malignant_threshold": 0.3}
+{"labels": ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"], "input_size": 224, "temperature": 1.2500000000000007, "tta": true, "uncertain_below": 0.5, "malignant_threshold": 0.19, "class_bias": [0.39685026299204984, 0.3535533905932737, 0.11136233976754244, 0.5, 0.125, 0.09921256574801246, 1.0]}
