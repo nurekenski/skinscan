@@ -1,0 +1,168 @@
+{
+  "eda": {
+    "images": 10015,
+    "lesions": 7470,
+    "class_counts": {
+      "nv": 6705,
+      "mel": 1113,
+      "bkl": 1099,
+      "bcc": 514,
+      "akiec": 327,
+      "vasc": 142,
+      "df": 115
+    },
+    "imbalance_ratio_nv_to_df": 58.3,
+    "age_median_by_class": {
+      "akiec": 70.0,
+      "bcc": 70.0,
+      "bkl": 65.0,
+      "df": 50.0,
+      "mel": 60.0,
+      "nv": 45.0,
+      "vasc": 55.0
+    },
+    "images_per_lesion_mean": 1.34
+  },
+  "clustering": {
+    "k": 7,
+    "ARI": 0.03517070629122215,
+    "NMI": 0.14635544007809367,
+    "purity": 0.6666666666666666,
+    "clusters": [
+      {
+        "cluster": 0,
+        "size": 243,
+        "main_class": "nv",
+        "main_share": 0.568,
+        "composition": {
+          "nv": 0.568,
+          "bkl": 0.148,
+          "mel": 0.136,
+          "bcc": 0.07,
+          "vasc": 0.053,
+          "akiec": 0.012,
+          "df": 0.012
+        }
+      },
+      {
+        "cluster": 1,
+        "size": 206,
+        "main_class": "nv",
+        "main_share": 0.908,
+        "composition": {
+          "nv": 0.908,
+          "bkl": 0.058,
+          "mel": 0.019,
+          "df": 0.01,
+          "vasc": 0.005
+        }
+      },
+      {
+        "cluster": 2,
+        "size": 161,
+        "main_class": "nv",
+        "main_share": 0.615,
+        "composition": {
+          "nv": 0.615,
+          "mel": 0.224,
+          "bkl": 0.087,
+          "bcc": 0.05,
+          "akiec": 0.025
+        }
+      },
+      {
+        "cluster": 3,
+        "size": 104,
+        "main_class": "nv",
+        "main_share": 0.942,
+        "composition": {
+          "nv": 0.942,
+          "bkl": 0.029,
+          "akiec": 0.01,
+          "bcc": 0.01,
+          "vasc": 0.01
+        }
+      },
+      {
+        "cluster": 4,
+        "size": 264,
+        "main_class": "nv",
+        "main_share": 0.25,
+        "composition": {
+          "nv": 0.25,
+          "bkl": 0.235,
+          "akiec": 0.193,
+          "mel": 0.167,
+          "bcc": 0.152,
+          "vasc": 0.004
+        }
+      },
+      {
+        "cluster": 5,
+        "size": 282,
+        "main_class": "nv",
+        "main_share": 0.642,
+        "composition": {
+          "nv": 0.642,
+          "mel": 0.241,
+          "bkl": 0.089,
+          "akiec": 0.014,
+          "bcc": 0.007,
+          "df": 0.007
+        }
+      },
+      {
+        "cluster": 6,
+        "size": 234,
+        "main_class": "nv",
+        "main_share": 0.97,
+        "composition": {
+          "nv": 0.97,
+          "vasc": 0.021,
+          "mel": 0.009
+        }
+      }
+    ],
+    "class_concentration": {
+      "akiec": 0.81,
+      "bcc": 0.588,
+      "bkl": 0.408,
+      "df": 0.429,
+      "mel": 0.364,
+      "nv": 0.228,
+      "vasc": 0.619
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "nv",
+      "pred": "mel",
+      "count": 83
+    },
+    {
+      "true": "mel",
+      "pred": "nv",
+      "count": 51
+    },
+    {
+      "true": "bkl",
+      "pred": "mel",
+      "count": 33
+    },
+    {
+      "true": "nv",
+      "pred": "bkl",
+      "count": 28
+    },
+    {
+      "true": "akiec",
+      "pred": "bkl",
+      "count": 14
+    },
+    {
+      "true": "mel",
+      "pred": "bkl",
+      "count": 13
+    }
+  ]
+}
