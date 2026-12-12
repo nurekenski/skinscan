@@ -1,0 +1,510 @@
+{
+ "source": "HAM10000 (Tschandl P., Rosendahl C., Kittler H., Scientific Data 5:180161, 2018)",
+ "license": "CC BY-NC 4.0",
+ "items": [
+  {
+   "file": "akiec_ISIC_0025069.jpg",
+   "image_id": "ISIC_0025069",
+   "dx": "akiec",
+   "dx_type": "histo",
+   "age": 75,
+   "sex": "male",
+   "localization": "upper extremity"
+  },
+  {
+   "file": "akiec_ISIC_0031570.jpg",
+   "image_id": "ISIC_0031570",
+   "dx": "akiec",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "female",
+   "localization": "back"
+  },
+  {
+   "file": "akiec_ISIC_0029041.jpg",
+   "image_id": "ISIC_0029041",
+   "dx": "akiec",
+   "dx_type": "histo",
+   "age": 80,
+   "sex": "male",
+   "localization": "scalp"
+  },
+  {
+   "file": "akiec_ISIC_0024843.jpg",
+   "image_id": "ISIC_0024843",
+   "dx": "akiec",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "female",
+   "localization": "face"
+  },
+  {
+   "file": "akiec_ISIC_0025953.jpg",
+   "image_id": "ISIC_0025953",
+   "dx": "akiec",
+   "dx_type": "histo",
+   "age": 65,
+   "sex": "male",
+   "localization": "face"
+  },
+  {
+   "file": "akiec_ISIC_0027562.jpg",
+   "image_id": "ISIC_0027562",
+   "dx": "akiec",
+   "dx_type": "histo",
+   "age": 60,
+   "sex": "female",
+   "localization": "face"
+  },
+  {
+   "file": "akiec_ISIC_0025780.jpg",
+   "image_id": "ISIC_0025780",
+   "dx": "akiec",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "male",
+   "localization": "face"
+  },
+  {
+   "file": "akiec_ISIC_0030375.jpg",
+   "image_id": "ISIC_0030375",
+   "dx": "akiec",
+   "dx_type": "histo",
+   "age": 65,
+   "sex": "male",
+   "localization": "face"
+  },
+  {
+   "file": "bcc_ISIC_0026798.jpg",
+   "image_id": "ISIC_0026798",
+   "dx": "bcc",
+   "dx_type": "histo",
+   "age": 45,
+   "sex": "male",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "bcc_ISIC_0026760.jpg",
+   "image_id": "ISIC_0026760",
+   "dx": "bcc",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "male",
+   "localization": "back"
+  },
+  {
+   "file": "bcc_ISIC_0031836.jpg",
+   "image_id": "ISIC_0031836",
+   "dx": "bcc",
+   "dx_type": "histo",
+   "age": 40,
+   "sex": "female",
+   "localization": "abdomen"
+  },
+  {
+   "file": "bcc_ISIC_0030233.jpg",
+   "image_id": "ISIC_0030233",
+   "dx": "bcc",
+   "dx_type": "histo",
+   "age": 80,
+   "sex": "male",
+   "localization": "chest"
+  },
+  {
+   "file": "bcc_ISIC_0033020.jpg",
+   "image_id": "ISIC_0033020",
+   "dx": "bcc",
+   "dx_type": "histo",
+   "age": 50,
+   "sex": "male",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "bcc_ISIC_0027229.jpg",
+   "image_id": "ISIC_0027229",
+   "dx": "bcc",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "male",
+   "localization": "chest"
+  },
+  {
+   "file": "bcc_ISIC_0030197.jpg",
+   "image_id": "ISIC_0030197",
+   "dx": "bcc",
+   "dx_type": "histo",
+   "age": 75,
+   "sex": "male",
+   "localization": "back"
+  },
+  {
+   "file": "bcc_ISIC_0026213.jpg",
+   "image_id": "ISIC_0026213",
+   "dx": "bcc",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "male",
+   "localization": "chest"
+  },
+  {
+   "file": "bkl_ISIC_0029674.jpg",
+   "image_id": "ISIC_0029674",
+   "dx": "bkl",
+   "dx_type": "histo",
+   "age": 65,
+   "sex": "male",
+   "localization": "face"
+  },
+  {
+   "file": "bkl_ISIC_0026444.jpg",
+   "image_id": "ISIC_0026444",
+   "dx": "bkl",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "male",
+   "localization": "back"
+  },
+  {
+   "file": "bkl_ISIC_0034003.jpg",
+   "image_id": "ISIC_0034003",
+   "dx": "bkl",
+   "dx_type": "histo",
+   "age": 60,
+   "sex": "female",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "bkl_ISIC_0029678.jpg",
+   "image_id": "ISIC_0029678",
+   "dx": "bkl",
+   "dx_type": "histo",
+   "age": 85,
+   "sex": "male",
+   "localization": "back"
+  },
+  {
+   "file": "bkl_ISIC_0024760.jpg",
+   "image_id": "ISIC_0024760",
+   "dx": "bkl",
+   "dx_type": "histo",
+   "age": 50,
+   "sex": "male",
+   "localization": "upper extremity"
+  },
+  {
+   "file": "bkl_ISIC_0028354.jpg",
+   "image_id": "ISIC_0028354",
+   "dx": "bkl",
+   "dx_type": "histo",
+   "age": 50,
+   "sex": "male",
+   "localization": "face"
+  },
+  {
+   "file": "bkl_ISIC_0027509.jpg",
+   "image_id": "ISIC_0027509",
+   "dx": "bkl",
+   "dx_type": "histo",
+   "age": 60,
+   "sex": "female",
+   "localization": "face"
+  },
+  {
+   "file": "bkl_ISIC_0027916.jpg",
+   "image_id": "ISIC_0027916",
+   "dx": "bkl",
+   "dx_type": "histo",
+   "age": 80,
+   "sex": "male",
+   "localization": "back"
+  },
+  {
+   "file": "df_ISIC_0030757.jpg",
+   "image_id": "ISIC_0030757",
+   "dx": "df",
+   "dx_type": "histo",
+   "age": 80,
+   "sex": "male",
+   "localization": "upper extremity"
+  },
+  {
+   "file": "df_ISIC_0032247.jpg",
+   "image_id": "ISIC_0032247",
+   "dx": "df",
+   "dx_type": "histo",
+   "age": 75,
+   "sex": "male",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "df_ISIC_0024973.jpg",
+   "image_id": "ISIC_0024973",
+   "dx": "df",
+   "dx_type": "histo",
+   "age": 75,
+   "sex": "male",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "df_ISIC_0025954.jpg",
+   "image_id": "ISIC_0025954",
+   "dx": "df",
+   "dx_type": "histo",
+   "age": 40,
+   "sex": "male",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "df_ISIC_0028880.jpg",
+   "image_id": "ISIC_0028880",
+   "dx": "df",
+   "dx_type": "histo",
+   "age": 55,
+   "sex": "male",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "df_ISIC_0029962.jpg",
+   "image_id": "ISIC_0029962",
+   "dx": "df",
+   "dx_type": "histo",
+   "age": 65,
+   "sex": "male",
+   "localization": "foot"
+  },
+  {
+   "file": "df_ISIC_0032138.jpg",
+   "image_id": "ISIC_0032138",
+   "dx": "df",
+   "dx_type": "histo",
+   "age": 35,
+   "sex": "female",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "df_ISIC_0029760.jpg",
+   "image_id": "ISIC_0029760",
+   "dx": "df",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "male",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "mel_ISIC_0032603.jpg",
+   "image_id": "ISIC_0032603",
+   "dx": "mel",
+   "dx_type": "histo",
+   "age": 30,
+   "sex": "female",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "mel_ISIC_0028746.jpg",
+   "image_id": "ISIC_0028746",
+   "dx": "mel",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "male",
+   "localization": "back"
+  },
+  {
+   "file": "mel_ISIC_0033848.jpg",
+   "image_id": "ISIC_0033848",
+   "dx": "mel",
+   "dx_type": "histo",
+   "age": 65,
+   "sex": "female",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "mel_ISIC_0030653.jpg",
+   "image_id": "ISIC_0030653",
+   "dx": "mel",
+   "dx_type": "histo",
+   "age": 65,
+   "sex": "female",
+   "localization": "back"
+  },
+  {
+   "file": "mel_ISIC_0027065.jpg",
+   "image_id": "ISIC_0027065",
+   "dx": "mel",
+   "dx_type": "histo",
+   "age": 85,
+   "sex": "female",
+   "localization": "upper extremity"
+  },
+  {
+   "file": "mel_ISIC_0026167.jpg",
+   "image_id": "ISIC_0026167",
+   "dx": "mel",
+   "dx_type": "histo",
+   "age": 50,
+   "sex": "male",
+   "localization": "face"
+  },
+  {
+   "file": "mel_ISIC_0027387.jpg",
+   "image_id": "ISIC_0027387",
+   "dx": "mel",
+   "dx_type": "histo",
+   "age": 45,
+   "sex": "female",
+   "localization": "back"
+  },
+  {
+   "file": "mel_ISIC_0033029.jpg",
+   "image_id": "ISIC_0033029",
+   "dx": "mel",
+   "dx_type": "histo",
+   "age": 60,
+   "sex": "male",
+   "localization": "abdomen"
+  },
+  {
+   "file": "nv_ISIC_0026348.jpg",
+   "image_id": "ISIC_0026348",
+   "dx": "nv",
+   "dx_type": "histo",
+   "age": 55,
+   "sex": "male",
+   "localization": "upper extremity"
+  },
+  {
+   "file": "nv_ISIC_0033555.jpg",
+   "image_id": "ISIC_0033555",
+   "dx": "nv",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "male",
+   "localization": "back"
+  },
+  {
+   "file": "nv_ISIC_0025672.jpg",
+   "image_id": "ISIC_0025672",
+   "dx": "nv",
+   "dx_type": "histo",
+   "age": 70,
+   "sex": "male",
+   "localization": "hand"
+  },
+  {
+   "file": "nv_ISIC_0028263.jpg",
+   "image_id": "ISIC_0028263",
+   "dx": "nv",
+   "dx_type": "histo",
+   "age": 75,
+   "sex": "female",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "nv_ISIC_0029393.jpg",
+   "image_id": "ISIC_0029393",
+   "dx": "nv",
+   "dx_type": "histo",
+   "age": 25,
+   "sex": "male",
+   "localization": "trunk"
+  },
+  {
+   "file": "nv_ISIC_0032148.jpg",
+   "image_id": "ISIC_0032148",
+   "dx": "nv",
+   "dx_type": "histo",
+   "age": 55,
+   "sex": "male",
+   "localization": "chest"
+  },
+  {
+   "file": "nv_ISIC_0031142.jpg",
+   "image_id": "ISIC_0031142",
+   "dx": "nv",
+   "dx_type": "histo",
+   "age": 25,
+   "sex": "male",
+   "localization": "face"
+  },
+  {
+   "file": "nv_ISIC_0033404.jpg",
+   "image_id": "ISIC_0033404",
+   "dx": "nv",
+   "dx_type": "histo",
+   "age": 55,
+   "sex": "male",
+   "localization": "back"
+  },
+  {
+   "file": "vasc_ISIC_0033749.jpg",
+   "image_id": "ISIC_0033749",
+   "dx": "vasc",
+   "dx_type": "histo",
+   "age": 80,
+   "sex": "male",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "vasc_ISIC_0032614.jpg",
+   "image_id": "ISIC_0032614",
+   "dx": "vasc",
+   "dx_type": "histo",
+   "age": 55,
+   "sex": "female",
+   "localization": "back"
+  },
+  {
+   "file": "vasc_ISIC_0033135.jpg",
+   "image_id": "ISIC_0033135",
+   "dx": "vasc",
+   "dx_type": "histo",
+   "age": 80,
+   "sex": "female",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "vasc_ISIC_0032692.jpg",
+   "image_id": "ISIC_0032692",
+   "dx": "vasc",
+   "dx_type": "histo",
+   "age": 35,
+   "sex": "female",
+   "localization": "lower extremity"
+  },
+  {
+   "file": "vasc_ISIC_0028146.jpg",
+   "image_id": "ISIC_0028146",
+   "dx": "vasc",
+   "dx_type": "histo",
+   "age": 60,
+   "sex": "female",
+   "localization": "back"
+  },
+  {
+   "file": "vasc_ISIC_0031759.jpg",
+   "image_id": "ISIC_0031759",
+   "dx": "vasc",
+   "dx_type": "histo",
+   "age": 80,
+   "sex": "male",
+   "localization": "back"
+  },
+  {
+   "file": "vasc_ISIC_0031197.jpg",
+   "image_id": "ISIC_0031197",
+   "dx": "vasc",
+   "dx_type": "histo",
+   "age": 20,
+   "sex": "male",
+   "localization": "upper extremity"
+  },
+  {
+   "file": "vasc_ISIC_0029404.jpg",
+   "image_id": "ISIC_0029404",
+   "dx": "vasc",
+   "dx_type": "histo",
+   "age": 10,
+   "sex": "male",
+   "localization": "trunk"
+  }
+ ]
+}
