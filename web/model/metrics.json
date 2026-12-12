@@ -1,0 +1,84 @@
+{
+  "test_images": 1494,
+  "test_lesions": 1121,
+  "accuracy": 0.7115127175368139,
+  "balanced_accuracy": 0.6296291868527738,
+  "melanoma_recall": 0.5187165775401069,
+  "malignant_sensitivity": 0.8584905660377359,
+  "malignant_specificity": 0.6794217687074829,
+  "ci95_bootstrap_by_lesion": {
+    "balanced_accuracy": [
+      0.5598253285444907,
+      0.7267885990272075
+    ],
+    "melanoma_recall": [
+      0.4154259991216513,
+      0.6139292102366539
+    ],
+    "malignant_sensitivity": [
+      0.8106023469994058,
+      0.9053384115884116
+    ],
+    "malignant_specificity": [
+      0.6478555368184373,
+      0.7127788092657087
+    ]
+  },
+  "per_class": {
+    "akiec": {
+      "precision": 0.5079365079365079,
+      "recall": 0.5079365079365079,
+      "f1-score": 0.5079365079365079,
+      "support": 63.0
+    },
+    "bcc": {
+      "precision": 0.41605839416058393,
+      "recall": 0.8382352941176471,
+      "f1-score": 0.5560975609756098,
+      "support": 68.0
+    },
+    "bkl": {
+      "precision": 0.46808510638297873,
+      "recall": 0.5789473684210527,
+      "f1-score": 0.5176470588235295,
+      "support": 152.0
+    },
+    "df": {
+      "precision": 0.0967741935483871,
+      "recall": 0.42857142857142855,
+      "f1-score": 0.15789473684210525,
+      "support": 7.0
+    },
+    "mel": {
+      "precision": 0.41810344827586204,
+      "recall": 0.5187165775401069,
+      "f1-score": 0.4630071599045346,
+      "support": 187.0
+    },
+    "nv": {
+      "precision": 0.9378806333739342,
+      "recall": 0.7730923694779116,
+      "f1-score": 0.8475509080902587,
+      "support": 996.0
+    },
+    "vasc": {
+      "precision": 0.7272727272727273,
+      "recall": 0.7619047619047619,
+      "f1-score": 0.7441860465116279,
+      "support": 21.0
+    }
+  },
+  "calibration": {
+    "temperature": 1.1000000000000005,
+    "ece_before": 0.02896876577312849,
+    "ece_after": 0.03461888983067739
+  },
+  "uncertain": {
+    "threshold": 0.5,
+    "share_of_test": 0.22356091030789826,
+    "accuracy_when_confident": 0.8060344827586207,
+    "accuracy_when_uncertain": 0.38323353293413176
+  },
+  "malignant_flag_threshold": 0.3,
+  "note": "HAM10000 тест жиыны (дерматоскоп), lesion_id бойынша бөлінген, TTA + temperature scaling. Клиникалық дәлдік емес; смартфон суретінде нәтиже төмен болады."
+}
