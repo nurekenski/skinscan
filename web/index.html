@@ -474,7 +474,11 @@ async function loadModel0(){
     try{const q=await fetch('model/metrics.json');if(q.ok)MET=await q.json()}catch(e){}
     aiState='loading';result();
     if(!window.tf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
-    M=await tf.loadGraphModel('model/model.json');aiState='ready';
+    let wj=null;try{const w=await fetch('model/weights.json');if(w.ok)wj=await w.json()}catch(e){}
+    if(wj&&wj.b64){const mj=await (await fetch('model/model.json')).json();const bin=Uint8Array.from(atob(wj.b64),c=>c.charCodeAt(0)).buffer;
+      M=await tf.loadGraphModel({load:async()=>tf.io.getModelArtifactsForJSON(mj,async m=>[m.flatMap(g=>g.weights),bin])})}
+    else M=await tf.loadGraphModel('model/model.json');
+    aiState='ready';
     result();
   }catch(e){aiState='off';result()}
 }
