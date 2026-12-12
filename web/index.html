@@ -464,13 +464,13 @@ df:{d:0,kk:"Дерматофиброма (қатерсіз)",ru:"Дермато�
 mel:{d:1,kk:"Меланома",ru:"Меланома",en:"Melanoma"},
 nv:{d:0,kk:"Меланоцитарлы невус (кәдімгі мең)",ru:"Меланоцитарный невус (обычная родинка)",en:"Melanocytic nevus (common mole)"},
 vasc:{d:0,kk:"Қан тамырлық түзіліс",ru:"Сосудистое образование",en:"Vascular lesion"}};
-let M=null,LBL=Object.keys(HAM),IN=224,TEMP=1,TTA=false,UNC=0.5,MALT=0.3,MET=null,aiState='none';
+let M=null,LBL=Object.keys(HAM),IN=224,BIAS=null,TEMP=1,TTA=false,UNC=0.5,MALT=0.3,MET=null,aiState='none';
 let modelP=null;
 function loadModel(){modelP=loadModel0();return modelP}
 async function loadModel0(){
   try{
     const r=await fetch('model/model.json');if(!r.ok)throw new Error('no model');
-    try{const c=await fetch('model/labels.json');if(c.ok){const j=await c.json();if(Array.isArray(j.labels))LBL=j.labels.map(String);if(j.input_size)IN=+j.input_size;if(+j.temperature>0)TEMP=+j.temperature;TTA=!!j.tta;if(+j.uncertain_below>0)UNC=+j.uncertain_below;if(+j.malignant_threshold>0)MALT=+j.malignant_threshold}}catch(e){}
+    try{const c=await fetch('model/labels.json');if(c.ok){const j=await c.json();if(Array.isArray(j.labels))LBL=j.labels.map(String);if(j.input_size)IN=+j.input_size;if(+j.temperature>0)TEMP=+j.temperature;TTA=!!j.tta;if(+j.uncertain_below>0)UNC=+j.uncertain_below;if(+j.malignant_threshold>0)MALT=+j.malignant_threshold;if(Array.isArray(j.class_bias)&&j.class_bias.length===LBL.length)BIAS=j.class_bias.map(Number)}}catch(e){}
     try{const q=await fetch('model/metrics.json');if(q.ok)MET=await q.json()}catch(e){}
     aiState='loading';result();
     if(!window.tf)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
@@ -516,6 +516,7 @@ async function analyze(im,f){
     const raw=await pt.data();pt.dispose();
     set(ri,TTA?t('lg_tta_ok'):t('lg_one'),'ok');await sleep(350);
     let p=Array.from(raw);
+    if(BIAS){p=p.map((v,i)=>v*BIAS[i]);const sb=p.reduce((a,b)=>a+b,0)||1;p=p.map(v=>v/sb)}
     if(TEMP!==1){const z=p.map(v=>Math.log(Math.max(v,1e-8))/TEMP),mx=Math.max(...z),e=z.map(v=>Math.exp(v-mx)),s2=e.reduce((a,b)=>a+b,0);p=e.map(v=>v/s2);await step(tf_('lg_cal',{t:TEMP.toFixed(2)}))}
     const ai=LBL.map((k,i)=>({k,p:p[i]||0})).sort((a,b)=>b.p-a.p);const nm=k=>HAM[k]?HAM[k][lang]:k,pc=v=>Math.round(v*100);
     await step(tf_('lg_top',{n:nm(ai[0].k),p:pc(ai[0].p),n2:nm(ai[1].k),p2:pc(ai[1].p)}));
